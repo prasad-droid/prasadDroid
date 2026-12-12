@@ -95,6 +95,15 @@
             build: '#about'
         },
         {
+            key: 'experience',
+            label: 'Work Timeline',
+            target: '#experience',
+            select: '#experience .timeline',
+            action: 'Building work timeline',
+            code: '<section id="experience">...</section>',
+            build: '#experience'
+        },
+        {
             key: 'projects',
             label: 'Project Grid',
             target: '#projects',
@@ -130,6 +139,15 @@
             code: '@media (max-width: 768px) { ... }'
         }
     ];
+
+    /* Key-based lookup so adding a step can never silently break the order. */
+    var stepIndex = {};
+    steps.forEach(function (step, index) {
+        stepIndex[step.key] = index;
+    });
+    function idx(key) {
+        return stepIndex[key];
+    }
 
     var chrome = {};
     var played = {};
@@ -404,6 +422,204 @@
     }
 
     /* ----------------------------------------------------------------------
+       Element-level reveal — crawler-safe by design
+       ----------------------------------------------------------------------
+       The stylesheet keeps every element fully visible. These animations are
+       created only in JavaScript, have a finite duration, use fill:'backwards'
+       (so no inline style survives the animation) and a safety timer finishes
+       them even on a throttled tab. That means:
+         - with JS disabled/blocked, nothing is ever hidden;
+         - after the reveal there is no residual opacity:0 anywhere;
+         - Googlebot (and any crawler) always finds real, visible content.
+
+       Above-the-fold content (header + hero) animates with transform only —
+       no opacity change — so LCP is not delayed.
+       ---------------------------------------------------------------------- */
+    var BLOCK_SELECTOR = [
+        'h1', 'h2', 'h3', 'h4',
+        'p', 'dt', 'dd',
+        '.section-title', '.btn', '.filter-btn', '.filter-status',
+        '.project-card', '.timeline-item', '.skill-group',
+        '.form-group', '.social-links li', '.contact-info li',
+        '.about-facts > div', '.mapbox', '.footer-cta', '.footer-links li',
+        '.logo', '.nav-links li', '.theme-toggle', '.accent-picker'
+    ].join(',');
+
+    var ALWAYS_SELECTOR = 'img, .skill-tag, .contact-icon';
+
+    var animGeneration = 0;
+    var runningAnims = [];
+
+    function isVisibleElement(element) {
+        if (!element || !element.getClientRects) {
+            return false;
+        }
+        if (element.closest && element.closest('.form-hp')) {
+            return false;
+        }
+        var rects = element.getClientRects();
+        return !!(rects && rects.length);
+    }
+
+    function collectAnimatedElements(section) {
+        var blocks = Array.prototype.slice.call(
+            section.querySelectorAll(BLOCK_SELECTOR)
+        ).filter(function (element) {
+            if (element.classList.contains('reveal')) {
+                return false;
+            }
+            var parent = element.parentElement;
+            while (parent && parent !== section) {
+                if (parent.matches && parent.matches(BLOCK_SELECTOR)) {
+                    return false;
+                }
+                parent = parent.parentElement;
+            }
+            return true;
+        });
+
+        var always = Array.prototype.slice.call(
+            section.querySelectorAll(ALWAYS_SELECTOR)
+        );
+
+        var seen = [];
+        return blocks.concat(always).filter(function (element) {
+            if (seen.indexOf(element) !== -1) {
+                return false;
+            }
+            seen.push(element);
+            return isVisibleElement(element);
+        }).sort(function (a, b) {
+            return (a.compareDocumentPosition(b) & 4) ? -1 : 1;
+        });
+    }
+
+    function keyframesFor(element, safe) {
+        if (safe) {
+            /* Transform-only: content stays painted (good for LCP). */
+            if (element.tagName === 'IMG') {
+                return [
+                    { transform: 'scale(1.04)' },
+                    { transform: 'scale(1)' }
+                ];
+            }
+            return [
+                { transform: 'translate3d(0, 14px, 0)' },
+                { transform: 'translate3d(0, 0, 0)' }
+            ];
+        }
+
+        if (element.tagName === 'IMG') {
+            return [
+                { opacity: 0, transform: 'scale(1.06)' },
+                { opacity: 1, transform: 'scale(1)' }
+            ];
+        }
+        if (
+            element.classList.contains('skill-tag') ||
+            element.classList.contains('filter-btn') ||
+            element.classList.contains('btn') ||
+            element.classList.contains('contact-icon')
+        ) {
+            return [
+                { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(0.92)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+            ];
+        }
+        if (
+            element.classList.contains('project-card') ||
+            element.classList.contains('timeline-item') ||
+            element.classList.contains('skill-group')
+        ) {
+            return [
+                { opacity: 0, transform: 'translate3d(0, 26px, 0) scale(0.985)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+            ];
+        }
+        return [
+            { opacity: 0, transform: 'translate3d(0, 16px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ];
+    }
+
+    function animateElement(element, order, safe) {
+        if (!element || typeof element.animate !== 'function') {
+            return null;
+        }
+        var delay = Math.min(120 + order * 55, 620);
+        var duration = element.tagName === 'IMG' ? 620 : 520;
+        var animation;
+        try {
+            animation = element.animate(keyframesFor(element, safe), {
+                duration: duration,
+                delay: delay,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'backwards'
+            });
+        } catch (err) {
+            return null;
+        }
+        runningAnims.push(animation);
+        animation.onfinish = function () {
+            var at = runningAnims.indexOf(animation);
+            if (at !== -1) {
+                runningAnims.splice(at, 1);
+            }
+        };
+        return animation;
+    }
+
+    function animateSection(section, safe) {
+        if (!section || reduceMotion) {
+            return;
+        }
+        if (section.__aiGeneration === animGeneration) {
+            return;
+        }
+        section.__aiGeneration = animGeneration;
+
+        var elements = collectAnimatedElements(section);
+        if (!elements.length) {
+            return;
+        }
+
+        var animations = [];
+        elements.forEach(function (element, index) {
+            var animation = animateElement(element, index, safe);
+            if (animation) {
+                animations.push(animation);
+            }
+        });
+
+        /* Safety net: finish every reveal even if rAF/animations are throttled,
+           so content can never be left faded out. */
+        window.setTimeout(function () {
+            animations.forEach(function (animation) {
+                try {
+                    if (animation.playState === 'running' || animation.playState === 'pending') {
+                        animation.finish();
+                    }
+                } catch (err) {
+                    /* ignore */
+                }
+            });
+        }, 1900);
+    }
+
+    function settleAnimations() {
+        while (runningAnims.length) {
+            var animation = runningAnims.pop();
+            try {
+                if (animation.playState === 'running' || animation.playState === 'pending') {
+                    animation.finish();
+                }
+            } catch (err) {
+                /* ignore */
+            }
+        }
+    }
+
+    /* ----------------------------------------------------------------------
        Visual micro-actions on real elements
        ---------------------------------------------------------------------- */
     function shimmer(selector, duration) {
@@ -522,6 +738,13 @@
             var selectEl = step.select ? doc.querySelector(step.select) : null;
             var targetEl = step.target ? doc.querySelector(step.target) : null;
 
+            /* Reveal the real elements inside the section (text, images,
+               cards, containers). Hero + header stay transform-only. */
+            animateSection(
+                targetEl,
+                !!(targetEl && (targetEl.id === 'home' || targetEl.tagName === 'HEADER'))
+            );
+
             /* Light mode (mobile): no cursor, just build shimmer. */
             if (isMobile || !chrome.cursor) {
                 var lightBuild = step.build
@@ -607,11 +830,11 @@
         }
         started = true;
 
-        enqueue(0)
+        enqueue(idx('canvas'))
             .then(function () { return delay(220); })
-            .then(function () { return enqueue(1); })
+            .then(function () { return enqueue(idx('hero')); })
             .then(function () { return delay(160); })
-            .then(function () { return enqueue(2); })
+            .then(function () { return enqueue(idx('type')); })
             .then(function () {
                 if (chrome.replay) {
                     chrome.replay.hidden = false;
@@ -632,10 +855,11 @@
        Scroll-triggered steps for the remaining sections
        ---------------------------------------------------------------------- */
     var sectionSteps = {
-        about: 3,
-        projects: 4,
-        skills: 5,
-        contact: 6
+        about: 'about',
+        experience: 'experience',
+        projects: 'projects',
+        skills: 'skills',
+        contact: 'contact'
     };
 
     function attachObservers() {
@@ -645,12 +869,13 @@
         }
         if (!('IntersectionObserver' in window)) {
             /* Fallback: run the remaining steps on a timer. */
-            [3, 4, 5, 6, 7].forEach(function (index, i) {
-                window.setTimeout(function () {
-                    enqueue(index);
-                }, 900 + i * 900);
-            });
-            window.setTimeout(finish, 900 + 5 * 900 + 700);
+            ['about', 'experience', 'projects', 'skills', 'contact', 'export']
+                .forEach(function (key, i) {
+                    window.setTimeout(function () {
+                        enqueue(idx(key));
+                    }, 900 + i * 900);
+                });
+            window.setTimeout(finish, 900 + 6 * 900 + 700);
             return;
         }
 
@@ -659,16 +884,25 @@
                 if (!entry.isIntersecting) {
                     return;
                 }
-                var id = entry.target.id;
-                var index = sectionSteps[id];
-                if (index == null) {
+
+                /* Footer is not an AI step; reveal it when it scrolls in. */
+                if (entry.target.tagName === 'FOOTER') {
+                    animateSection(entry.target, false);
+                    observer.unobserve(entry.target);
                     return;
                 }
+
+                var id = entry.target.id;
+                var key = sectionSteps[id];
+                if (key == null) {
+                    return;
+                }
+                var index = idx(key);
                 observer.unobserve(entry.target);
 
                 if (id === 'contact') {
                     enqueue(index)
-                        .then(function () { return enqueue(7); })
+                        .then(function () { return enqueue(idx('export')); })
                         .then(finish);
                 } else {
                     enqueue(index);
@@ -682,6 +916,11 @@
                 observer.observe(element);
             }
         });
+
+        var footer = doc.querySelector('footer');
+        if (footer) {
+            observer.observe(footer);
+        }
     }
 
     /* ----------------------------------------------------------------------
@@ -715,6 +954,7 @@
             setStepState(index, 'done');
         });
         hideSelection();
+        settleAnimations();
 
         if (chrome.cursor) { chrome.cursor.classList.remove('is-on'); }
         if (chrome.trail) { chrome.trail.classList.remove('is-on'); }
@@ -730,6 +970,10 @@
         played = {};
         started = false;
         finished = false;
+
+        /* Allow every section to reveal again on the next pass. */
+        settleAnimations();
+        animGeneration += 1;
 
         steps.forEach(function (step, index) {
             setStepState(index, 'todo');
@@ -778,6 +1022,9 @@
 
         /* Let the preloader finish first. */
         window.setTimeout(function () {
+            /* Header is above the fold, so animate it transform-only to keep
+               LCP intact. */
+            animateSection(doc.querySelector('header'), true);
             runInitial();
             attachObservers();
         }, 500);

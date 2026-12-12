@@ -709,6 +709,16 @@ section {
     transform: none;
 }
 
+/* Above-the-fold content must be painted from the first frame so the LCP
+   candidate (the hero heading) is never delayed behind a fade. The hero still
+   animates: js/ai-build.js slides its children in with transform-only
+   keyframes, which do not affect paint timing. */
+.js #home .hero-content.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
 /* Stagger. Driven from nth-child rather than an inline style attribute because
    the enforced CSP has no style-src 'unsafe-inline', so a per-element
    `style="--reveal-delay:..."` would simply be dropped. */
@@ -2136,6 +2146,31 @@ footer {
         content: ' (' attr(href) ')';
         font-size: 0.8em;
         word-break: break-all;
+    }
+}
+
+/* ==========================================================================
+   Hover micro-motion (build-in reveals live in js/ai-build.js)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* The contact icon already tints on hover; a small scale/rotate makes the
+       row feel alive without moving the text baseline. Transform only, so it
+       cannot trigger layout or CLS. */
+    .contact-icon {
+        transition: background var(--dur-base) var(--ease-out),
+            color var(--dur-base) var(--ease-out),
+            transform var(--dur-base) var(--ease-spring);
+    }
+
+    .contact-info li:hover .contact-icon {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .footer-links a:focus-visible,
+    .social-links a:focus-visible {
+        transform: translateY(-2px);
     }
 }
 
