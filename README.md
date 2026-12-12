@@ -50,15 +50,30 @@ caching rules. `netlify.toml` only pins the publish directory.
 
 ### After editing a CSS or JS file
 
-`index.html` references `css/style.css`, `js/main.js` and `js/load-css.js` with a
-`?v=` query string, and `_headers` caches `/css/*` and `/js/*` for a year with
-`immutable`. **Bump the version whenever you change one of those files**, or
-returning visitors will keep the old copy until the cache expires:
+`index.html` references `css/style.css`, `js/load-css.js`, `js/data.js`,
+`js/main.js` and `js/ai-build.js` with a `?v=` query string, and `_headers`
+caches `/css/*` and `/js/*` for a year with `immutable`. **Bump the version
+whenever you change one of those files**, or returning visitors will keep the
+old copy until the cache expires:
 
 ```bash
-# edit the file, then bump all three references in index.html
-# css/style.css?v=1.5.0  ->  ?v=1.5.1
+# edit the file, then bump the references in index.html
+# css/style.css?v=1.5.1  ->  ?v=1.5.2
 ```
+
+### The AI design layer (`js/ai-build.js`)
+
+`js/ai-build.js` is a decorative, progressive-enhancement layer. It draws the
+design-canvas grid, an AI cursor + selection overlay, an activity checklist and
+a code log over the real sections, then gets out of the way. It:
+
+- only runs when JavaScript is available and `prefers-reduced-motion` is not
+  `reduce`;
+- manipulates the existing DOM (it never generates or invents content);
+- positions things through the CSSOM, so it stays inside the existing CSP;
+- exposes **Skip build** and **Replay build** controls.
+
+`js/data.js` loads before it and is available as `window.SITE_DATA`.
 
 Images under `/assets/` are cached for 30 days *without* `immutable`, so replacing
 a screenshot needs no version bump.

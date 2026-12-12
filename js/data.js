@@ -12,9 +12,10 @@
  *   - Image paths are site-root relative (resolve from "/"), e.g.
  *     "assets/images/project-1.jpg" -> "/assets/images/project-1.jpg".
  *
- * Load order in index.html (classic script, before main.js):
- *   <script src="js/data.js?v=1.5.0" defer></script>
- *   <script src="js/main.js?v=1.5.0" defer></script>
+ * Load order in index.html (classic scripts, deferred):
+ *   <script src="js/data.js?v=1.5.1" defer></script>
+ *   <script src="js/main.js?v=1.5.1" defer></script>
+ *   <script src="js/ai-build.js?v=1.5.1" defer></script>
  *
  * CSP note: this is an external same-origin script, so it is allowed by the
  * existing `script-src 'self'` policy. No inline script and no CSP hash change.
