@@ -1,0 +1,20 @@
+# Netlify site configuration
+#
+# This is a plain static site: no build step, no bundler, no dependencies.
+# Netlify serves the files in the publish directory as-is.
+#
+# Response headers (security + caching) live in ./_headers, which Netlify
+# applies automatically. There is no [build] command because there is nothing
+# to build.
+
+[build]
+  publish = "."
+
+# Netlify's default is fine, but stating it keeps behaviour predictable if the
+# site is ever moved into a monorepo.
+[build.environment]
+  NODE_VERSION = "22"
+
+# Add your site id here if you ever want `netlify deploy --site` to be
+# unambiguous. It is intentionally blank - do not invent one.
+# site_id = ""

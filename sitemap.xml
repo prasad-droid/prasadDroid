@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This is a single-page site, so the sitemap lists exactly one URL.
+    In-page anchors (#about, #projects, ...) are not separate pages and
+    should not be submitted as such.
+
+    Update <lastmod> when you deploy, and swap the domain if you get a
+    custom one.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://prasad-droid.netlify.app/</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

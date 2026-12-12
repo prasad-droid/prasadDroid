@@ -1,0 +1,11 @@
+# Netlify redirects
+#
+# The publish directory is the project root, so anything left in the folder is
+# publicly fetchable. These files are working documents, not part of the site.
+
+# Internal audit report: contains local file paths and remediation notes, and
+# is not intended to be public. Remove this line if you want it online.
+/report.md    /report.md    404
+
+# CSP hash helper: a build-time script, not a runtime asset.
+/tools/*      /tools/*      404
