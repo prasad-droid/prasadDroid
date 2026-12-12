@@ -692,50 +692,11 @@ section {
     background: var(--edge-gradient);
 }
 
-/* Scroll reveal. Only hidden when JS is present, so a JS failure or a
-   blocked script can never leave the page blank. */
-.js .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity var(--dur-slow) var(--ease-out),
-        transform var(--dur-slow) var(--ease-out);
-    /* Stagger is opt-in per element via --reveal-delay, so a run of siblings
-       animates in sequence instead of all at once. */
-    transition-delay: var(--reveal-delay, 0s);
-}
-
-.js .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-}
-
-/* Above-the-fold content must be painted from the first frame so the LCP
-   candidate (the hero heading) is never delayed behind a fade. The hero still
-   animates: js/ai-build.js slides its children in with transform-only
-   keyframes, which do not affect paint timing. */
-.js #home .hero-content.reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-}
-
-/* Stagger. Driven from nth-child rather than an inline style attribute because
-   the enforced CSP has no style-src 'unsafe-inline', so a per-element
-   `style="--reveal-delay:..."` would simply be dropped. */
-.project-card:nth-child(2) .reveal,
-.skill-group:nth-child(2) {
-    --reveal-delay: 0.08s;
-}
-
-.project-card:nth-child(3) .reveal,
-.skill-group:nth-child(3) {
-    --reveal-delay: 0.16s;
-}
-
-.project-card:nth-child(4) .reveal,
-.skill-group:nth-child(4) {
-    --reveal-delay: 0.24s;
-}
+/* Scroll-entrance motion is driven per element by js/ai-build.js with the Web
+   Animations API. Nothing here hides `.reveal` content, on purpose: a crawler
+   that runs JS but does not scroll must still see every section, and a JS
+   failure must never blank the page. main.js still tags elements with
+   `.is-visible` for backwards compatibility, but that class is inert. */
 
 /* ==========================================================================
    Buttons

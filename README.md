@@ -80,13 +80,16 @@ a code log over the real sections, then gets out of the way. It:
 Every real section is rendered in the static HTML. The scroll build and the
 per-element reveals are progressive enhancement only:
 
-- **JS off / crawler without JS:** nothing is hidden. The only static hider is
-  `.js .reveal`, and the `.js` class is added by JavaScript, so a no-JS render
-  shows every section at full opacity. All 18 project cards and every text block
-  are present in the source.
-- **JS on:** `js/ai-build.js` animates headings, paragraphs, images, cards,
-  skill chips, timeline items, form fields, the map and the footer with the Web
-  Animations API. Animations are finite and use `fill: 'backwards'`, so they
+- **JS off / crawler without JS:** nothing is hidden. There is no CSS rule that
+  hides `.reveal` content; every entrance is created in JavaScript with the Web
+  Animations API. A no-JS render shows every section at full opacity, and all 18
+  project cards and text blocks are present in the source.
+- **JS on, no scrolling:** sections are visible by default. Nothing waits for a
+  scroll event to become readable, so a renderer that never scrolls still sees
+  the full page.
+- **JS on:** as a section enters view, `js/ai-build.js` animates its headings,
+  paragraphs, images, cards, skill chips, timeline items, form fields, the map
+  and the footer. Animations are finite and use `fill: 'backwards'`, so they
   never leave an inline `opacity: 0` behind.
 - **Above the fold (header + hero)** animates with `transform` only, no opacity
   change, so the LCP element stays painted from the first frame.
@@ -100,7 +103,8 @@ per-element reveals are progressive enhancement only:
 
 To spot-check it, disable JavaScript in DevTools and reload: every section
 should render fully. With JS on, the same content ends at `opacity: 1` once the
-build settles.
+build settles. A renderer that runs JS but never scrolls also sees the content,
+because no section is hidden before its animation is created.
 
 Images under `/assets/` are cached for 30 days *without* `immutable`, so replacing
 a screenshot needs no version bump.

@@ -897,6 +897,13 @@
                 if (key == null) {
                     return;
                 }
+
+                /* Reveal the section's elements the moment it enters view, not
+                   when the queued AI cursor step eventually runs. This avoids a
+                   visible "already seen it, then it fades again" blink. The step
+                   runner's own animateSection call is generation-guarded. */
+                animateSection(entry.target, false);
+
                 var index = idx(key);
                 observer.unobserve(entry.target);
 
