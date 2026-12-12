@@ -155,6 +155,9 @@
     var finished = false;
     var queue = Promise.resolve();
     var observer = null;
+    /* Incremented by skip/replay. Any promise continuation that captured an
+       older value must not enqueue work into the new pass. */
+    var passId = 0;
 
     var cx = window.innerWidth * 0.5;
     var cy = window.innerHeight * 0.5;
@@ -244,6 +247,9 @@
         positionCursor(cx, cy);
 
         window.requestAnimationFrame(function () {
+            if (finished) {
+                return;
+            }
             if (chrome.act) {
                 chrome.act.classList.add('is-on');
             }
@@ -324,6 +330,18 @@
         return { x: x, y: y };
     }
 
+    /* Used on mobile (no cursor) and for the footer: the build still needs a
+       believable point of origin for cards and chips. */
+    function centerOf(element) {
+        if (!element) { return null; }
+        var r = element.getBoundingClientRect();
+        var x = r.left + r.width * 0.5;
+        var y = r.top + Math.min(r.height * 0.5, 180);
+        x = Math.max(40, Math.min(window.innerWidth - 40, x));
+        y = Math.max(90, Math.min(window.innerHeight - 60, y));
+        return { x: x, y: y };
+    }
+
     /* Cursor is shown only while a design step is running. */
     var cursorToken = 0;
 
@@ -374,7 +392,7 @@
     }
 
     function showSelection(element, label) {
-        if (!chrome.sel || !element) {
+        if (finished || !chrome.sel || !element) {
             return;
         }
         var r = element.getBoundingClientRect();
@@ -424,16 +442,13 @@
     /* ----------------------------------------------------------------------
        Element-level reveal — crawler-safe by design
        ----------------------------------------------------------------------
-       The stylesheet keeps every element fully visible. These animations are
-       created only in JavaScript, have a finite duration, use fill:'backwards'
-       (so no inline style survives the animation) and a safety timer finishes
-       them even on a throttled tab. That means:
+       The stylesheet has no pre-hide rule that applies on its own. These
+       animations are created only in JavaScript, have a finite duration, use
+       fill:'backwards' (so no inline style survives the animation) and a safety
+       timer finishes them even on a throttled tab. That means:
          - with JS disabled/blocked, nothing is ever hidden;
-         - after the reveal there is no residual opacity:0 anywhere;
-         - Googlebot (and any crawler) always finds real, visible content.
-
-       Above-the-fold content (header + hero) animates with transform only —
-       no opacity change — so LCP is not delayed.
+         - a crawler that does not scroll never sees a pre-hidden section;
+         - after the reveal there is no residual opacity:0 anywhere.
        ---------------------------------------------------------------------- */
     var BLOCK_SELECTOR = [
         'h1', 'h2', 'h3', 'h4',
@@ -449,6 +464,8 @@
 
     var animGeneration = 0;
     var runningAnims = [];
+    var intentArmed = false;
+    var typewriters = [];
 
     function isVisibleElement(element) {
         if (!element || !element.getClientRects) {
@@ -494,71 +511,393 @@
         });
     }
 
-    function keyframesFor(element, safe) {
-        if (safe) {
-            /* Transform-only: content stays painted (good for LCP). */
-            if (element.tagName === 'IMG') {
-                return [
-                    { transform: 'scale(1.04)' },
-                    { transform: 'scale(1)' }
-                ];
+    /* ----------------------------------------------------------------------
+       Pre-show state (human-only hiding)
+       ----------------------------------------------------------------------
+       Nothing is hidden by the stylesheet on its own. The `ai-pending` class is
+       added by JS in exactly three situations:
+
+         - header + hero, while the opaque preloader still covers the viewport;
+         - a section that is completely below the fold, only after the visitor
+           makes a real scroll gesture;
+         - a replay the visitor explicitly asked for.
+
+       A crawler that loads the page and does not scroll therefore sees the
+       normal, fully visible page. A 7 s per-section safety timer releases any
+       pre-hidden section even if the AI queue stalls, so content can never be
+       left invisible.
+       ---------------------------------------------------------------------- */
+
+    var PENDING_CLASS = 'ai-pending';
+    var SECTION_SAFETY_MS = 7000;
+
+    function delayFor(order) {
+        return Math.min(80 + order * 55, 540);
+    }
+
+    function knownSections() {
+        var list = [];
+        var header = doc.querySelector('header');
+        var hero = doc.getElementById('home');
+        if (header) { list.push(header); }
+        if (hero) { list.push(hero); }
+        Object.keys(sectionSteps).forEach(function (id) {
+            var element = doc.getElementById(id);
+            if (element) { list.push(element); }
+        });
+        var footer = doc.querySelector('footer');
+        if (footer) { list.push(footer); }
+        return list;
+    }
+
+    function clearSectionTimer(section) {
+        if (section && section.__aiSafeTimer) {
+            window.clearTimeout(section.__aiSafeTimer);
+            section.__aiSafeTimer = null;
+        }
+    }
+
+    function startSectionSafety(section) {
+        if (!section || !section.__aiPending || section.__aiSafeTimer) {
+            return;
+        }
+        section.__aiSafeTimer = window.setTimeout(function () {
+            if (!section.__aiPending) { return; }
+            /* Last line of defence: a stalled queue never leaves a visible
+               section blank. */
+            releasePending(section);
+            section.__aiGeneration = animGeneration;
+        }, SECTION_SAFETY_MS);
+    }
+
+    function releasePending(section) {
+        if (!section) { return; }
+        var elements = section.__aiElements || [];
+        elements.forEach(function (element) {
+            element.classList.remove(PENDING_CLASS);
+        });
+        Array.prototype.forEach.call(
+            section.querySelectorAll('.' + PENDING_CLASS),
+            function (element) { element.classList.remove(PENDING_CLASS); }
+        );
+        section.__aiElements = null;
+        section.__aiPending = false;
+        clearSectionTimer(section);
+    }
+
+    function armSection(section, force) {
+        if (!section || reduceMotion) { return false; }
+        if (section.__aiPending) { return true; }
+        if (section.__aiGeneration === animGeneration) { return false; }
+        if (!force) {
+            var rect = section.getBoundingClientRect();
+            /* Hide only what is completely below the viewport. A partially
+               visible section is already being looked at and must not blink. */
+            if (rect.top < window.innerHeight * 0.98) { return false; }
+        }
+
+        var elements = collectAnimatedElements(section);
+        if (!elements.length) { return false; }
+
+        elements.forEach(function (element) {
+            element.classList.add(PENDING_CLASS);
+        });
+        section.__aiPending = true;
+        section.__aiElements = elements;
+
+        clearSectionTimer(section);
+        /* Above-the-fold chrome is visible immediately, so it gets its timer
+           at arm time. Offscreen sections get theirs when they intersect, so
+           a section the visitor has not reached yet is never released early
+           just because it was armed a while ago. */
+        if (force) {
+            startSectionSafety(section);
+        }
+
+        return true;
+    }
+
+    function armBelowFold() {
+        var vh = window.innerHeight;
+        knownSections().forEach(function (section) {
+            if (section.tagName === 'HEADER') { return; }
+            var rect = section.getBoundingClientRect();
+            if (rect.top >= vh * 0.98) {
+                armSection(section, false);
             }
-            return [
+        });
+    }
+
+    /* Arm the pre-show state on the first real scroll intent, never at load.
+       `wheel` / `touchstart` / `keydown` fire before the scroll is painted, so
+       the section is still fully offscreen when it is hidden. The `scroll`
+       listener is only a fallback for scrollbar drags. */
+    function installIntentGuards() {
+        function onIntent() {
+            if (intentArmed) { return; }
+            intentArmed = true;
+            armBelowFold();
+        }
+
+        ['wheel', 'touchstart', 'touchmove', 'scroll'].forEach(function (type) {
+            window.addEventListener(type, onIntent, { passive: true });
+        });
+
+        window.addEventListener('keydown', function (event) {
+            var key = event.key;
+            if (key === ' ' || key === 'Spacebar' || key === 'PageDown' ||
+                key === 'PageUp' || key === 'ArrowDown' || key === 'ArrowUp' ||
+                key === 'End' || key === 'Home') {
+                onIntent();
+            }
+        }, { passive: true });
+
+        window.addEventListener('click', function (event) {
+            var node = event.target;
+            var anchor = node && node.closest
+                ? node.closest('a[href^="#"]')
+                : null;
+            if (anchor) {
+                onIntent();
+            }
+        }, true);
+    }
+
+    function revealAllPending() {
+        Array.prototype.forEach.call(
+            doc.querySelectorAll('.' + PENDING_CLASS),
+            function (element) { element.classList.remove(PENDING_CLASS); }
+        );
+        Array.prototype.forEach.call(
+            doc.querySelectorAll('.ai-building'),
+            function (element) { element.classList.remove('ai-building'); }
+        );
+        knownSections().forEach(function (section) {
+            clearSectionTimer(section);
+            if (section.__aiPending) {
+                section.__aiPending = false;
+                section.__aiElements = null;
+                section.__aiGeneration = animGeneration;
+            }
+        });
+        hideTypeCarets();
+    }
+
+    /* ----------------------------------------------------------------------
+       Typewriter: short, text-only elements get one span per character. The
+       spans are real inline text (crawlers, selection and screen readers keep
+       the same characters); only their opacity changes. Long or markup-bearing
+       text uses a stepped clip wipe below instead, so a paragraph does not
+       create hundreds of animated nodes.
+       ---------------------------------------------------------------------- */
+
+    function isTextElement(element) {
+        if (!element) { return false; }
+        if (/^(H1|H2|H3|H4|H5|H6|P|DT|DD|BLOCKQUOTE)$/.test(element.tagName)) {
+            return true;
+        }
+        return element.classList.contains('logo') ||
+            element.classList.contains('section-title') ||
+            element.classList.contains('filter-status');
+    }
+
+    function canTypewrite(element) {
+        if (!element) { return false; }
+        if (element.__aiTyped) { return true; }
+        if (element.children && element.children.length) { return false; }
+        var text = element.textContent || '';
+        var trimmed = text.trim();
+        if (!trimmed || trimmed.length > 84) { return false; }
+        /* Markup-bearing blocks (for example a heading with a gradient <span>)
+           go down the clip-wipe path. */
+        if (/[\r\n]/.test(text)) { return false; }
+        return isTextElement(element);
+    }
+
+    function hideTypeCarets() {
+        typewriters.forEach(function (element) {
+            if (element.__aiCaretTimer) {
+                window.clearTimeout(element.__aiCaretTimer);
+                element.__aiCaretTimer = null;
+            }
+            if (element.__aiCaret) {
+                element.__aiCaret.style.visibility = 'hidden';
+            }
+        });
+    }
+
+    function typewriteElement(element, order) {
+        var base = delayFor(order);
+        var spans = element.__aiSpans;
+        var caret = element.__aiCaret;
+
+        if (!spans || !spans.length) {
+            var text = element.textContent || '';
+            element.textContent = '';
+
+            var fragment = doc.createDocumentFragment();
+            spans = [];
+            for (var i = 0; i < text.length; i += 1) {
+                var span = doc.createElement('span');
+                span.className = 'ai-type-char';
+                span.textContent = text.charAt(i);
+                fragment.appendChild(span);
+                spans.push(span);
+            }
+            caret = doc.createElement('span');
+            caret.className = 'ai-type-caret';
+            caret.setAttribute('aria-hidden', 'true');
+            fragment.appendChild(caret);
+            element.appendChild(fragment);
+
+            element.__aiSpans = spans;
+            element.__aiCaret = caret;
+            element.__aiTyped = true;
+            typewriters.push(element);
+        }
+
+        if (element.__aiCaretTimer) {
+            window.clearTimeout(element.__aiCaretTimer);
+            element.__aiCaretTimer = null;
+        }
+        if (caret) {
+            caret.style.visibility = '';
+        }
+
+        var stagger = spans.length > 40 ? 12 : 18;
+        var made = [];
+        spans.forEach(function (span, index) {
+            if (span.__aiAnimation) {
+                try { span.__aiAnimation.cancel(); } catch (err) { /* ignore */ }
+            }
+            var animation = span.animate(
+                [{ opacity: 0 }, { opacity: 1 }],
+                {
+                    duration: 1,
+                    delay: base + index * stagger,
+                    easing: 'linear',
+                    fill: 'backwards'
+                }
+            );
+            span.__aiAnimation = animation;
+            made.push(animation);
+        });
+
+        /* The caret keeps its 2px of layout after typing so the last line
+           cannot reflow, but stops blinking. */
+        element.__aiCaretTimer = window.setTimeout(function () {
+            if (caret) { caret.style.visibility = 'hidden'; }
+        }, base + (spans.length - 1) * stagger + 80);
+
+        return made;
+    }
+
+    /* ----------------------------------------------------------------------
+       Animation builders
+       ---------------------------------------------------------------------- */
+
+    function safeAnimation(element, order) {
+        var frames;
+        if (element.tagName === 'IMG') {
+            frames = [
+                { transform: 'scale(1.04)' },
+                { transform: 'scale(1)' }
+            ];
+        } else {
+            frames = [
                 { transform: 'translate3d(0, 14px, 0)' },
                 { transform: 'translate3d(0, 0, 0)' }
             ];
         }
-
-        if (element.tagName === 'IMG') {
-            return [
-                { opacity: 0, transform: 'scale(1.06)' },
-                { opacity: 1, transform: 'scale(1)' }
-            ];
-        }
-        if (
-            element.classList.contains('skill-tag') ||
-            element.classList.contains('filter-btn') ||
-            element.classList.contains('btn') ||
-            element.classList.contains('contact-icon')
-        ) {
-            return [
-                { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(0.92)' },
-                { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
-            ];
-        }
-        if (
-            element.classList.contains('project-card') ||
-            element.classList.contains('timeline-item') ||
-            element.classList.contains('skill-group')
-        ) {
-            return [
-                { opacity: 0, transform: 'translate3d(0, 26px, 0) scale(0.985)' },
-                { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
-            ];
-        }
-        return [
-            { opacity: 0, transform: 'translate3d(0, 16px, 0)' },
-            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-        ];
+        return element.animate(frames, {
+            duration: 520,
+            delay: delayFor(order),
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+        });
     }
 
-    function animateElement(element, order, safe) {
-        if (!element || typeof element.animate !== 'function') {
-            return null;
+    function imageAnimation(element, order) {
+        /* Reveal top-to-bottom, as if the image were still loading. */
+        return element.animate([
+            {
+                clipPath: 'inset(0 0 100% 0)',
+                opacity: 0.3,
+                transform: 'scale(1.035)'
+            },
+            {
+                clipPath: 'inset(0 0 0 0)',
+                opacity: 1,
+                transform: 'scale(1)'
+            }
+        ], {
+            duration: 720,
+            delay: delayFor(order),
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+        });
+    }
+
+    function textWipeAnimation(element, order, length) {
+        var steps = Math.max(8, Math.min(26, Math.round(length / 3)));
+        return element.animate([
+            { clipPath: 'inset(0 100% 0 0)' },
+            { clipPath: 'inset(0 0 0 0)' }
+        ], {
+            duration: Math.min(1200, 520 + length * 3),
+            delay: delayFor(order),
+            easing: 'steps(' + steps + ', end)',
+            fill: 'backwards'
+        });
+    }
+
+    function popAnimation(element, order, origin) {
+        var rect = element.getBoundingClientRect();
+        var dx = 0;
+        var dy = 0;
+
+        if (origin && rect.width && rect.height) {
+            dx = origin.x - (rect.left + rect.width * 0.5);
+            dy = origin.y - (rect.top + rect.height * 0.5);
+            dx = Math.max(-520, Math.min(520, dx));
+            dy = Math.max(-520, Math.min(520, dy));
         }
-        var delay = Math.min(120 + order * 55, 620);
-        var duration = element.tagName === 'IMG' ? 620 : 520;
-        var animation;
-        try {
-            animation = element.animate(keyframesFor(element, safe), {
-                duration: duration,
-                delay: delay,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                fill: 'backwards'
-            });
-        } catch (err) {
-            return null;
-        }
+
+        var isChip = element.classList.contains('skill-tag') ||
+            element.classList.contains('filter-btn') ||
+            element.classList.contains('btn') ||
+            element.classList.contains('contact-icon') ||
+            element.tagName === 'LI';
+        var isCard = element.classList.contains('project-card') ||
+            element.classList.contains('timeline-item') ||
+            element.classList.contains('skill-group');
+
+        var scale = isChip ? 0.34 : (isCard ? 0.62 : 0.5);
+        var rotate = isChip
+            ? (dx < 0 ? -5 : 5)
+            : (isCard ? (dx < 0 ? -1.2 : 1.2) : 0);
+        var duration = isChip ? 470 : (isCard ? 680 : 600);
+
+        return element.animate([
+            {
+                opacity: 0,
+                transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' +
+                    scale + ') rotate(' + rotate + 'deg)'
+            },
+            {
+                opacity: 1,
+                transform: 'translate3d(0, 0, 0) scale(1) rotate(0deg)'
+            }
+        ], {
+            duration: duration,
+            delay: delayFor(order),
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+        });
+    }
+
+    function trackAnimation(animation) {
+        if (!animation) { return; }
         runningAnims.push(animation);
         animation.onfinish = function () {
             var at = runningAnims.indexOf(animation);
@@ -566,10 +905,34 @@
                 runningAnims.splice(at, 1);
             }
         };
-        return animation;
     }
 
-    function animateSection(section, safe) {
+    function animateElement(element, order, safe, origin) {
+        if (!element || typeof element.animate !== 'function') {
+            return null;
+        }
+        try {
+            if (safe) {
+                return safeAnimation(element, order);
+            }
+            if (element.tagName === 'IMG') {
+                return imageAnimation(element, order);
+            }
+            if (canTypewrite(element)) {
+                return typewriteElement(element, order);
+            }
+            if (isTextElement(element)) {
+                var text = (element.textContent || '').trim();
+                if (!text) { return null; }
+                return textWipeAnimation(element, order, text.length);
+            }
+            return popAnimation(element, order, origin);
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function revealSection(section, origin, safe) {
         if (!section || reduceMotion) {
             return;
         }
@@ -578,32 +941,54 @@
         }
         section.__aiGeneration = animGeneration;
 
-        var elements = collectAnimatedElements(section);
+        var wasPending = !!section.__aiPending;
+        var elements = section.__aiElements || collectAnimatedElements(section);
         if (!elements.length) {
+            if (wasPending) { releasePending(section); }
             return;
         }
 
-        var animations = [];
+        /* A section that was never pre-hidden is already painted; fall back to
+           the transform-only reveal so it cannot blink out and back in. */
+        var effectiveSafe = !!safe || !wasPending;
+        var made = [];
+
         elements.forEach(function (element, index) {
-            var animation = animateElement(element, index, safe);
-            if (animation) {
-                animations.push(animation);
+            var animation = animateElement(element, index, effectiveSafe, origin);
+            if (!animation) { return; }
+            if (Array.isArray(animation)) {
+                animation.forEach(function (item) { made.push(item); });
+            } else {
+                made.push(animation);
             }
         });
 
+        /* Every element above now holds its hidden first frame
+           (fill:'backwards'). Only now is it safe to drop the pre-show class. */
+        if (wasPending) {
+            releasePending(section);
+        } else {
+            clearSectionTimer(section);
+        }
+
+        made.forEach(trackAnimation);
+
         /* Safety net: finish every reveal even if rAF/animations are throttled,
            so content can never be left faded out. */
-        window.setTimeout(function () {
-            animations.forEach(function (animation) {
-                try {
-                    if (animation.playState === 'running' || animation.playState === 'pending') {
-                        animation.finish();
+        if (made.length) {
+            window.setTimeout(function () {
+                made.forEach(function (animation) {
+                    try {
+                        if (animation.playState === 'running' ||
+                            animation.playState === 'pending') {
+                            animation.finish();
+                        }
+                    } catch (err) {
+                        /* ignore */
                     }
-                } catch (err) {
-                    /* ignore */
-                }
-            });
-        }, 1900);
+                });
+            }, 2400);
+        }
     }
 
     function settleAnimations() {
@@ -627,10 +1012,13 @@
         if (!element) {
             return Promise.resolve();
         }
+        var activePass = passId;
         element.classList.add('ai-building');
         return new Promise(function (resolve) {
             window.setTimeout(function () {
-                element.classList.remove('ai-building');
+                if (activePass === passId) {
+                    element.classList.remove('ai-building');
+                }
                 resolve();
             }, duration || 560);
         });
@@ -658,6 +1046,7 @@
         var end = Math.max(260, start - Math.min(90, start * 0.16));
         var t0 = window.performance.now();
         var duration = 640;
+        var activePass = passId;
 
         return new Promise(function (resolve) {
             var done = false;
@@ -680,6 +1069,10 @@
             safety = window.setTimeout(finish, duration + 500);
 
             function frame(t) {
+                if (finished || activePass !== passId) {
+                    finish();
+                    return;
+                }
                 var k = Math.min(1, (t - t0) / duration);
                 var e = k < 0.5
                     ? 2 * k * k
@@ -712,9 +1105,12 @@
         chrome.ghost.style.opacity = '1';
         chrome.ghost.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
 
+        var activePass = passId;
         return new Promise(function (resolve) {
             window.setTimeout(function () {
-                chrome.ghost.style.opacity = '0';
+                if (activePass === passId) {
+                    chrome.ghost.style.opacity = '0';
+                }
                 resolve();
             }, 540);
         });
@@ -723,14 +1119,18 @@
     /* ----------------------------------------------------------------------
        Step runner
        ---------------------------------------------------------------------- */
-    function playStep(index) {
+    function playStep(index, pass) {
         return new Promise(function (resolve) {
             var step = steps[index];
-            if (finished || !step || played[step.key]) {
+            if (finished || (pass != null && pass !== passId) || !step || played[step.key]) {
                 resolve();
                 return;
             }
             played[step.key] = true;
+
+            function current() {
+                return !finished && (pass == null || pass === passId);
+            }
 
             setStepState(index, 'active');
             streamCode(step.code);
@@ -738,22 +1138,45 @@
             var selectEl = step.select ? doc.querySelector(step.select) : null;
             var targetEl = step.target ? doc.querySelector(step.target) : null;
 
-            /* Reveal the real elements inside the section (text, images,
-               cards, containers). Hero + header stay transform-only. */
-            animateSection(
-                targetEl,
-                !!(targetEl && (targetEl.id === 'home' || targetEl.tagName === 'HEADER'))
-            );
+            /* The visitor has already scrolled past this section: build it
+               now instead of spending cursor time on it. If only a sliver is
+               still visible at the top of the viewport, use the safe
+               transform-only reveal so that sliver cannot pop or blink; the
+               rest of the section is offscreen anyway. This keeps the queue
+               responsive when someone jumps several sections at once. */
+            if (targetEl) {
+                var targetRect = targetEl.getBoundingClientRect();
+                var vh = window.innerHeight;
+                if (targetRect.bottom < vh * 0.4) {
+                    var partlyVisible = targetRect.bottom > 0;
+                    revealSection(targetEl, null, partlyVisible);
+                    hideSelection();
+                    setStepState(index, 'done');
+                    resolve();
+                    return;
+                }
+            }
 
             /* Light mode (mobile): no cursor, just build shimmer. */
             if (isMobile || !chrome.cursor) {
+                if (targetEl) {
+                    revealSection(targetEl, centerOf(targetEl), false);
+                }
                 var lightBuild = step.build
                     ? shimmer(step.build, 520)
                     : Promise.resolve();
                 lightBuild.then(function () {
+                    if (!current()) {
+                        resolve();
+                        return;
+                    }
                     setStepState(index, 'done');
                     resolve();
                 }).catch(function () {
+                    if (!current()) {
+                        resolve();
+                        return;
+                    }
                     setStepState(index, 'done');
                     resolve();
                 });
@@ -771,10 +1194,23 @@
             showCursor();
 
             tweenCursor(point.x, point.y, 620).then(function () {
+                /* Skip/finish/replay may have landed while the cursor was
+                   travelling. Do not resurrect the overlay, touch the current
+                   pass's step state, or run a pulse afterwards. */
+                if (!current()) {
+                    resolve();
+                    return;
+                }
                 try {
                     showSelection(selectEl || targetEl, step.label);
                 } catch (err) {
                     /* ignore */
+                }
+
+                /* Reveal only after the cursor arrives, so cards and chips are
+                   born from its position. */
+                if (targetEl) {
+                    revealSection(targetEl, { x: point.x, y: point.y }, false);
                 }
 
                 var work = [];
@@ -787,22 +1223,38 @@
                 }
 
                 Promise.all(work).then(function () {
+                    if (!current()) {
+                        resolve();
+                        return;
+                    }
                     var build = step.build
                         ? shimmer(step.build, 480)
                         : Promise.resolve();
 
                     build.then(function () {
+                        if (!current()) {
+                            resolve();
+                            return;
+                        }
                         hideSelection();
                         hideCursorSoon();
                         setStepState(index, 'done');
                         resolve();
                     }).catch(function () {
+                        if (!current()) {
+                            resolve();
+                            return;
+                        }
                         hideSelection();
                         hideCursorSoon();
                         setStepState(index, 'done');
                         resolve();
                     });
                 }).catch(function () {
+                    if (!current()) {
+                        resolve();
+                        return;
+                    }
                     hideSelection();
                     hideCursorSoon();
                     setStepState(index, 'done');
@@ -814,9 +1266,15 @@
 
     /* Serialise steps so overlapping scroll events cannot fight over the
        single cursor / selection overlay. */
-    function enqueue(index) {
+    function enqueue(index, pass) {
+        if (pass != null && pass !== passId) {
+            return queue;
+        }
         queue = queue.then(function () {
-            return playStep(index);
+            if (pass != null && pass !== passId) {
+                return;
+            }
+            return playStep(index, pass);
         });
         return queue;
     }
@@ -825,17 +1283,28 @@
        Initial sequence: canvas -> hero -> typography
        ---------------------------------------------------------------------- */
     function runInitial() {
-        if (started) {
+        if (started || finished) {
             return;
         }
         started = true;
+        var pass = passId;
 
-        enqueue(idx('canvas'))
-            .then(function () { return delay(220); })
-            .then(function () { return enqueue(idx('hero')); })
-            .then(function () { return delay(160); })
-            .then(function () { return enqueue(idx('type')); })
+        /* The header was pre-hidden behind the preloader. Reveal it first so
+           the chrome settles while the hero cursor travels. */
+        var header = doc.querySelector('header');
+        if (header) {
+            revealSection(header, centerOf(header), false);
+        }
+
+        enqueue(idx('canvas'), pass)
+            .then(function () { return delay(120); })
+            .then(function () { return enqueue(idx('hero'), pass); })
+            .then(function () { return delay(120); })
+            .then(function () { return enqueue(idx('type'), pass); })
             .then(function () {
+                if (pass !== passId) {
+                    return;
+                }
                 if (chrome.replay) {
                     chrome.replay.hidden = false;
                 }
@@ -867,19 +1336,27 @@
             observer.disconnect();
             observer = null;
         }
+        var observerPass = passId;
         if (!('IntersectionObserver' in window)) {
             /* Fallback: run the remaining steps on a timer. */
             ['about', 'experience', 'projects', 'skills', 'contact', 'export']
                 .forEach(function (key, i) {
                     window.setTimeout(function () {
-                        enqueue(idx(key));
+                        enqueue(idx(key), observerPass);
                     }, 900 + i * 900);
                 });
-            window.setTimeout(finish, 900 + 6 * 900 + 700);
+            window.setTimeout(function () {
+                if (observerPass === passId) {
+                    finish();
+                }
+            }, 900 + 6 * 900 + 700);
             return;
         }
 
         observer = new IntersectionObserver(function (entries) {
+            if (observerPass !== passId) {
+                return;
+            }
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) {
                     return;
@@ -887,7 +1364,10 @@
 
                 /* Footer is not an AI step; reveal it when it scrolls in. */
                 if (entry.target.tagName === 'FOOTER') {
-                    animateSection(entry.target, false);
+                    if (entry.target.__aiPending) {
+                        startSectionSafety(entry.target);
+                    }
+                    revealSection(entry.target, centerOf(entry.target), false);
                     observer.unobserve(entry.target);
                     return;
                 }
@@ -898,21 +1378,35 @@
                     return;
                 }
 
-                /* Reveal the section's elements the moment it enters view, not
-                   when the queued AI cursor step eventually runs. This avoids a
-                   visible "already seen it, then it fades again" blink. The step
-                   runner's own animateSection call is generation-guarded. */
-                animateSection(entry.target, false);
+                /* The section is now visible. Start its last-resort timer, so
+                   a stalled queue can never leave it blank. */
+                if (entry.target.__aiPending) {
+                    startSectionSafety(entry.target);
+                }
+
+                /* A section that was pre-hidden stays blank until its AI step
+                   plays, so the content is genuinely built from the cursor. A
+                   section that was already on screen (because the visitor
+                   loaded mid-page, or the viewport is very tall) is revealed
+                   immediately with the safe transform-only treatment so it
+                   never blinks. */
+                if (!entry.target.__aiPending) {
+                    revealSection(entry.target, null, true);
+                }
 
                 var index = idx(key);
                 observer.unobserve(entry.target);
 
                 if (id === 'contact') {
-                    enqueue(index)
-                        .then(function () { return enqueue(idx('export')); })
-                        .then(finish);
+                    enqueue(index, observerPass)
+                        .then(function () { return enqueue(idx('export'), observerPass); })
+                        .then(function () {
+                            if (observerPass === passId) {
+                                finish();
+                            }
+                        });
                 } else {
-                    enqueue(index);
+                    enqueue(index, observerPass);
                 }
             });
         }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
@@ -938,6 +1432,13 @@
             return;
         }
         finished = true;
+
+        /* If the visitor jumped straight to Contact, some sections may never
+           have had their step. Release them now rather than leaving them
+           pre-hidden until the safety timer. */
+        revealAllPending();
+        intentArmed = true;
+
         if (chrome.replay) {
             chrome.replay.hidden = false;
         }
@@ -956,10 +1457,17 @@
     }
 
     function skip() {
+        /* Mark the pass complete before revealing, so anything still in the
+           queue (or a cursor tween in flight) cannot re-hide or re-decorate
+           the content the visitor just asked to see. */
+        finished = true;
+        passId += 1;
         steps.forEach(function (step, index) {
             played[step.key] = true;
             setStepState(index, 'done');
         });
+        revealAllPending();
+        intentArmed = true;
         hideSelection();
         settleAnimations();
 
@@ -974,9 +1482,13 @@
     }
 
     function replay() {
+        /* Clear the previous pass before re-arming this one. */
+        revealAllPending();
         played = {};
         started = false;
         finished = false;
+        intentArmed = true;
+        passId += 1;
 
         /* Allow every section to reveal again on the next pass. */
         settleAnimations();
@@ -991,17 +1503,38 @@
         }
         if (chrome.act) { chrome.act.classList.add('is-on'); }
         if (chrome.code) { chrome.code.classList.add('is-on'); }
-        if (chrome.cursor) { chrome.cursor.classList.add('is-on'); }
-        if (chrome.trail) { chrome.trail.classList.add('is-on'); }
+        showCursor();
         if (chrome.replay) { chrome.replay.hidden = true; }
         if (chrome.skip) { chrome.skip.hidden = false; }
 
         hideSelection();
         /* Instant reset so scroll-triggered observers re-arm at the top,
-           rather than firing mid smooth-scroll. */
+           rather than firing mid smooth-scroll. CSS scroll-behavior:smooth
+           would otherwise turn this into an animation that passes every
+           section on the way up. */
+        var previousBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
         window.scrollTo(0, 0);
-
+        /* Force layout to apply the jump before restoring the stylesheet
+           behaviour, then restore on the next frame. */
+        void root.offsetHeight;
         window.setTimeout(function () {
+            root.style.scrollBehavior = previousBehavior || '';
+        }, 60);
+
+        /* Re-hide the opening chrome and the sections that are now below the
+           fold, so the replay is a real build from the top. */
+        var header = doc.querySelector('header');
+        var hero = doc.getElementById('home');
+        if (header) { armSection(header, true); }
+        if (hero) { armSection(hero, true); }
+
+        var replayPass = passId;
+        window.setTimeout(function () {
+            if (replayPass !== passId || finished) {
+                return;
+            }
+            armBelowFold();
             runInitial();
             attachObservers();
         }, 520);
@@ -1020,6 +1553,10 @@
             chrome.replay.addEventListener('click', replay);
         }
 
+        /* Never pre-hide below-fold content until the visitor actually starts
+           scrolling. A crawler that does not scroll sees the normal page. */
+        installIntentGuards();
+
         /* Keep the overlay honest if the visitor scrolls mid-step. */
         window.addEventListener('scroll', function () {
             if (!finished) {
@@ -1027,15 +1564,29 @@
             }
         }, { passive: true });
 
-        /* Let the preloader finish first. */
+        /* Let the preloader get most of the way through its fade, then start
+           the opening build. The header/hero are already pre-hidden behind the
+           opaque overlay, so there is no flash. */
+        var initPass = passId;
         window.setTimeout(function () {
-            /* Header is above the fold, so animate it transform-only to keep
-               LCP intact. */
-            animateSection(doc.querySelector('header'), true);
+            if (initPass !== passId || finished) {
+                return;
+            }
             runInitial();
             attachObservers();
-        }, 500);
+        }, 300);
     }
+
+    /* Pre-hide only the above-the-fold chrome, and only while the full-screen
+       preloader is still opaque. This runs as the deferred script executes,
+       before DOMContentLoaded, so the visitor cannot see the hidden state.
+       Below-fold sections are handled exclusively by installIntentGuards(). */
+    (function prehideAboveFold() {
+        var header = doc.querySelector('header');
+        var hero = doc.getElementById('home');
+        if (header) { armSection(header, true); }
+        if (hero) { armSection(hero, true); }
+    })();
 
     if (doc.readyState === 'loading') {
         doc.addEventListener('DOMContentLoaded', init);
