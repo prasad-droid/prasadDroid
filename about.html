@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>About | Prasad Kalvikatti</title>
+    <meta
+      name="description"
+      content="About Prasad Kalvikatti, a full-stack developer in Mumbai working with React, Node.js, Python, Django, SQL and Firebase."
+    />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/about.html" />
+
+    <meta
+      name="google-site-verification"
+      content="CJ3RLXkSQOzXYStu5U7HDzy06M3VE1hHKdEwK1Qxea8"
+    />
+    <meta name="msvalidate.01" content="E28D4963300593CEACBE68891367A9F2" />
+    <meta name="p:domain_verify" content="72eb5e7b5ad03564c2e82de16a932afc" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta
+      property="og:title"
+      content="About | Prasad Kalvikatti"
+    />
+    <meta
+      property="og:description"
+      content="About Prasad Kalvikatti, a full-stack developer in Mumbai working with React, Node.js, Python, Django, SQL and Firebase."
+    />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/about.html" />
+    <meta
+      property="og:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasad Kalvikatti - Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="About | Prasad Kalvikatti"
+    />
+    <meta
+      name="twitter:description"
+      content="About Prasad Kalvikatti, a full-stack developer in Mumbai working with React, Node.js, Python, Django, SQL and Firebase."
+    />
+    <meta
+      name="twitter:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0B0F19"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+         "@context": "https://schema.org",
+         "@graph": [
+            {
+               "@type": "WebPage",
+               "@id": "https://prasad-droid.netlify.app/about.html#webpage",
+               "url": "https://prasad-droid.netlify.app/about.html",
+               "name": "About | Prasad Kalvikatti",
+               "description": "About Prasad Kalvikatti, a full-stack developer in Mumbai working with React, Node.js, Python, Django, SQL and Firebase.",
+               "about": {
+                  "@id": "https://prasad-droid.netlify.app/#person"
+               },
+               "isPartOf": {
+                  "@id": "https://prasad-droid.netlify.app/#website"
+               }
+            },
+            {
+               "@type": "Person",
+               "@id": "https://prasad-droid.netlify.app/#person",
+               "name": "Prasad Kalvikatti",
+               "alternateName": "prasad-droid",
+               "url": "https://prasad-droid.netlify.app/",
+               "image": "https://prasad-droid.netlify.app/assets/images/og-image.jpg",
+               "jobTitle": "Full-Stack Developer",
+               "email": "mailto:prasadkalvikatti@gmail.com",
+               "telephone": "+91-90224-28111",
+               "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Mumbai",
+                  "addressCountry": "IN"
+               },
+               "knowsAbout": [
+                  "React",
+                  "JavaScript",
+                  "Node.js",
+                  "Python",
+                  "Django",
+                  "PHP",
+                  "SQL",
+                  "Firebase",
+                  "REST APIs",
+                  "WordPress",
+                  "Git"
+               ],
+               "sameAs": [
+                  "https://github.com/prasad-droid",
+                  "https://www.linkedin.com/in/prasad-kalvikatti/",
+                  "https://www.instagram.com/justt.prasad"
+               ]
+            },
+            {
+               "@type": "WebSite",
+               "@id": "https://prasad-droid.netlify.app/#website",
+               "url": "https://prasad-droid.netlify.app/",
+               "name": "Prasad Kalvikatti"
+            }
+         ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TXBY5FEQRC"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-TXBY5FEQRC");
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+
+  <body class="page-about">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg
+            viewBox="0 0 64 64"
+            focusable="false"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+
+    <header>
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button
+              class="accent-trigger"
+              id="accent-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="Change accent colour"
+            >
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+
+            <div
+              class="accent-menu"
+              id="accent-menu"
+              role="group"
+              aria-label="Accent colour"
+              hidden
+            >
+              <p class="accent-menu-label">Accent</p>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="cyan"
+                aria-pressed="true"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="cyan"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Blue</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="violet"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="violet"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Violet</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="emerald"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="emerald"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Emerald</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="amber"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="amber"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Amber</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="availability" data-availability><span class="dot" aria-hidden="true"></span><span class="availability-text">Available — reply in 24h</span></p><p class="hero-role">About</p>
+          <h1 id="page-title">I build products end to end.</h1>
+          <p class="page-hero-summary">
+            Full-stack developer based in Mumbai, working across interface, API and database.
+          </p>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">My <span>Background</span></h2>
+        <div class="about-container reveal">
+          <div class="about-text">
+            <p>
+              I'm Prasad Kalvikatti, a full-stack developer based in Mumbai. I
+              build complete products end to end - interface, API and database -
+              and I care about shipping them in a way that stays fast and
+              maintainable after launch.
+            </p>
+            <p>
+              Most of my work sits in the React / Node.js and Python / Django
+              range, with SQL and Firebase behind them. You can follow along on
+              GitHub as
+              <span class="mono-text">prasad-droid</span>.
+            </p>
+
+            <dl class="about-facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Mumbai, India</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:prasadkalvikatti@gmail.com"
+                    >prasadkalvikatti@gmail.com</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+919022428111">+91 90224 28111</a></dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Full-Stack Development</dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a
+                    href="https://github.com/prasad-droid"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >github.com/prasad-droid</a
+                  >
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section
+        id="experience"
+        class="experience"
+        aria-labelledby="experience-title"
+      >
+        <h2 class="section-title" id="experience-title">
+          Work <span>Experience</span>
+        </h2>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <h3>Full-Stack Developer</h3>
+            <p class="timeline-org">Ronak Fire Industries</p>
+            <p class="timeline-meta">2026 - Present</p>
+            <p class="timeline-desc">Build and ship web applications for the Company and other management software.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Full-Stack Developer</h3>
+            <p class="timeline-org">PSMCodes</p>
+            <p class="timeline-meta">2023 - 2026 · Web Agency</p>
+            <p class="timeline-desc">Build and ship client web applications.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Programming Instructor</h3>
+            <p class="timeline-org">Advantech</p>
+            <p class="timeline-meta">2020 - 2023</p>
+            <p class="timeline-desc">My role was to Teach Students Programming Language</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section
+        id="skills"
+        class="skills-section"
+        aria-labelledby="skills-title"
+      >
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div class="skills reveal">
+          <div class="skill-group glass-panel">
+            <h3>Frontend</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">React</li>
+              <li class="skill-tag">JavaScript (ES6+)</li>
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">Bootstrap</li>
+            </ul>
+          </div>
+          <div class="skill-group glass-panel">
+            <h3>Backend</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Node.js</li>
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">Django</li>
+              <li class="skill-tag">PHP</li>
+              <li class="skill-tag">REST APIs</li>
+            </ul>
+          </div>
+          <div class="skill-group glass-panel">
+            <h3>Data &amp; Services</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">SQL</li>
+              <li class="skill-tag">Firebase</li>
+              <li class="skill-tag">MongoDB</li>
+            </ul>
+          </div>
+          <div class="skill-group glass-panel">
+            <h3>UI / UX &amp; Design</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Figma</li>
+              <li class="skill-tag">Photoshop</li>
+              <li class="skill-tag">Illustrator</li>
+            </ul>
+          </div>
+          <div class="skill-group glass-panel">
+            <h3>Tooling &amp; Workflow</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">GitHub</li>
+              <li class="skill-tag">Netlify</li>
+              <li class="skill-tag">Vercel</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li>
+          <a
+            href="https://github.com/prasad-droid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/prasad-kalvikatti/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/justt.prasad"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+          </a>
+        </li>
+      </ul>
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> Prasad Kalvikatti. All rights
+        reserved.
+      </p>
+    </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Services & Packages | Prasad Kalvikatti</title>
+    <meta
+      name="description"
+      content="Website packages and services offered by Prasad Kalvikatti."
+    />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link
+      rel="canonical"
+      href="https://prasad-droid.netlify.app/services.html"
+    />
+
+    <meta
+      name="google-site-verification"
+      content="CJ3RLXkSQOzXYStu5U7HDzy06M3VE1hHKdEwK1Qxea8"
+    />
+    <meta name="msvalidate.01" content="E28D4963300593CEACBE68891367A9F2" />
+    <meta name="p:domain_verify" content="72eb5e7b5ad03564c2e82de16a932afc" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta
+      property="og:title"
+      content="Services & Packages | Prasad Kalvikatti"
+    />
+    <meta
+      property="og:description"
+      content="Website packages and services offered by Prasad Kalvikatti."
+    />
+    <meta
+      property="og:url"
+      content="https://prasad-droid.netlify.app/services.html"
+    />
+    <meta
+      property="og:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasad Kalvikatti - Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Services & Packages | Prasad Kalvikatti"
+    />
+    <meta
+      name="twitter:description"
+      content="Website packages and services offered by Prasad Kalvikatti."
+    />
+    <meta
+      name="twitter:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0B0F19"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://prasad-droid.netlify.app/services.html#webpage",
+            "url": "https://prasad-droid.netlify.app/services.html",
+            "name": "Services & Packages | Prasad Kalvikatti",
+            "description": "Website packages and services offered by Prasad Kalvikatti.",
+            "about": {
+              "@id": "https://prasad-droid.netlify.app/#person"
+            },
+            "isPartOf": {
+              "@id": "https://prasad-droid.netlify.app/#website"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://prasad-droid.netlify.app/#person",
+            "name": "Prasad Kalvikatti",
+            "alternateName": "prasad-droid",
+            "url": "https://prasad-droid.netlify.app/",
+            "image": "https://prasad-droid.netlify.app/assets/images/og-image.jpg",
+            "jobTitle": "Full-Stack Developer",
+            "email": "mailto:prasadkalvikatti@gmail.com",
+            "telephone": "+91-90224-28111",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mumbai",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "React",
+              "JavaScript",
+              "Node.js",
+              "Python",
+              "Django",
+              "PHP",
+              "SQL",
+              "Firebase",
+              "REST APIs",
+              "WordPress",
+              "Git"
+            ],
+            "sameAs": [
+              "https://github.com/prasad-droid",
+              "https://www.linkedin.com/in/prasad-kalvikatti/",
+              "https://www.instagram.com/justt.prasad"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://prasad-droid.netlify.app/#website",
+            "url": "https://prasad-droid.netlify.app/",
+            "name": "Prasad Kalvikatti"
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TXBY5FEQRC"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-TXBY5FEQRC");
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+
+  <body class="page-services">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg
+            viewBox="0 0 64 64"
+            focusable="false"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+
+    <header>
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button
+              class="accent-trigger"
+              id="accent-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="Change accent colour"
+            >
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+
+            <div
+              class="accent-menu"
+              id="accent-menu"
+              role="group"
+              aria-label="Accent colour"
+              hidden
+            >
+              <p class="accent-menu-label">Accent</p>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="cyan"
+                aria-pressed="true"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="cyan"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Blue</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="violet"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="violet"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Violet</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="emerald"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="emerald"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Emerald</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="amber"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="amber"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Amber</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="availability" data-availability>
+            <span class="dot" aria-hidden="true"></span
+            ><span class="availability-text">Available — reply in 24h</span>
+          </p>
+          <p class="hero-role">Services</p>
+          <h1 id="page-title">Ways We Can Work Together</h1>
+
+          <p class="page-hero-summary">
+            Website packages, business applications and ongoing support from
+            Prasad Kalvikatti — Freelance Developer. Prices are starting points;
+            the final scope and quote are agreed in your proposal.
+          </p>
+        </div>
+      </section>
+
+      <section id="process" class="process" aria-labelledby="process-title">
+        <h2 class="section-title" id="process-title">How it <span>works</span></h2>
+        <p class="section-intro">A simple process from first message to launch.</p>
+        <div class="services-grid">
+          <article class="service-card glass-panel">
+            <h3><span class="service-icon" aria-hidden="true">1</span>Share requirements</h3>
+            <p>Send your goals, references, and any must-haves through the contact form or email.</p>
+          </article>
+          <article class="service-card glass-panel">
+            <h3><span class="service-icon" aria-hidden="true">2</span>Get a proposal</h3>
+            <p>I reply within 24 hours with questions (if needed) and a clear written proposal.</p>
+          </article>
+          <article class="service-card glass-panel">
+            <h3><span class="service-icon" aria-hidden="true">3</span>Build &amp; review</h3>
+            <p>I build in milestones, share progress, and refine based on your feedback.</p>
+          </article>
+          <article class="service-card glass-panel">
+            <h3><span class="service-icon" aria-hidden="true">4</span>Launch &amp; support</h3>
+            <p>We launch the site and I’m available for fixes and improvements after handoff.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <h2 class="section-title" id="faq-title">
+          Common <span>Questions</span>
+        </h2>
+        <div class="faq-accordion">
+          <details>
+            <summary>How does a project start?</summary>
+            <p>
+              Send your requirements through the contact form or email. I reply
+              within 24 hours with any questions and a written proposal covering
+              scope, timeline and price.
+            </p>
+          </details>
+          <details>
+            <summary>How do payments work?</summary>
+            <p>
+              Payment terms and milestones are agreed in your proposal or
+              invoice. No fixed schedule is published on this site.
+            </p>
+          </details>
+          <details>
+            <summary>How many revisions are included?</summary>
+            <p>
+              Revision rounds are agreed in the project scope. Work outside that
+              scope is quoted separately before it starts.
+            </p>
+          </details>
+          <details>
+            <summary>What happens after launch?</summary>
+            <p>
+              Each package lists its support period. Ongoing maintenance,
+              updates, backups and monitoring are available under the
+              maintenance plans or a separate agreement.
+            </p>
+          </details>
+          <details>
+            <summary>Who owns the finished work?</summary>
+            <p>
+              After full payment, the final deliverables created for your
+              project are yours, except third-party assets that remain subject
+              to their own licenses.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="services" class="services" aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">
+          Services &amp; <span>Packages</span>
+        </h2>
+        <p class="section-intro" data-services-intro>
+          Starting prices for websites, business applications and maintenance.
+          Delivery timeline, revision rounds, payment milestones and ownership
+          are agreed in your proposal.
+        </p>
+        <div id="services-root" class="services-root">
+          <div class="service-category">
+            <h3 class="section-title service-category-title">
+              Website Packages
+            </h3>
+            <div class="services-grid">
+              <article class="service-card glass-panel">
+                <p class="service-status">Starter</p>
+                <h3>Starter</h3>
+                <p class="service-price">₹7,999</p>
+                <p class="service-timeline">
+                  One-time payment · Suggested starting price
+                </p>
+                <p>
+                  A simple 5-page website to establish your business online and
+                  build your digital presence.
+                </p>
+                <ul>
+                  <li>
+                    5 pages: Home, About, Contact, Why Choose Us,
+                    Products/Services
+                  </li>
+                  <li>Basic SEO keyword optimization</li>
+                  <li>Contact form integration</li>
+                  <li>Google Maps integration</li>
+                  <li>XML sitemap setup</li>
+                  <li>Mobile-responsive design</li>
+                  <li>Call-to-action (CTA) buttons</li>
+                  <li>Free domain registration (1 year)</li>
+                  <li>Free hosting (1 year)</li>
+                  <li>2 professional email IDs</li>
+                  <li>30 days technical support</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Starter"
+                  data-package-price="₹7,999"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Business</p>
+                <h3>Business</h3>
+                <p class="service-price">₹14,999</p>
+                <p class="service-timeline">
+                  One-time payment · Suggested starting price
+                </p>
+                <p>
+                  A feature-rich 10-page website with marketing tools, analytics
+                  and improved online visibility.
+                </p>
+                <ul>
+                  <li>Up to 10 website pages</li>
+                  <li>Everything in Starter, plus:</li>
+                  <li>Advanced contact forms</li>
+                  <li>Blog setup</li>
+                  <li>Google Business Profile setup</li>
+                  <li>Local SEO setup</li>
+                  <li>Google Analytics integration</li>
+                  <li>Google Search Console integration</li>
+                  <li>Website security configuration</li>
+                  <li>Website speed optimization</li>
+                  <li>1 additional advertising landing page</li>
+                  <li>5 professional email IDs</li>
+                  <li>60 days technical support</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Business"
+                  data-package-price="₹14,999"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Enterprise</p>
+                <h3>Enterprise</h3>
+                <p class="service-price">₹24,999</p>
+                <p class="service-timeline">
+                  One-time payment · Suggested starting price
+                </p>
+                <p>
+                  A premium 20-page website designed for established businesses
+                  focused on conversions, branding and growth.
+                </p>
+                <ul>
+                  <li>Up to 20 website pages</li>
+                  <li>Everything in Business, plus:</li>
+                  <li>Advanced UI/UX design</li>
+                  <li>Conversion-focused landing pages</li>
+                  <li>Lead tracking setup</li>
+                  <li>Project and portfolio showcase</li>
+                  <li>10 professional email IDs</li>
+                  <li>Website training session</li>
+                  <li>1-month performance review</li>
+                  <li>Advanced security and backup setup</li>
+                  <li>90 days technical support</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Enterprise"
+                  data-package-price="₹24,999"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+            </div>
+          </div>
+          <div class="service-category">
+            <h3 class="section-title service-category-title">
+              Business Applications
+            </h3>
+            <div class="services-grid">
+              <article class="service-card glass-panel">
+                <p class="service-status">Starting price</p>
+                <h3>Business Web Application</h3>
+                <p class="service-price">₹15,000+</p>
+                <p class="service-timeline">Starting price</p>
+                <p>Custom web application for your business workflows.</p>
+                <ul>
+                  <li>Responsive interface</li>
+                  <li>Backend integration</li>
+                  <li>Database connectivity</li>
+                  <li>Admin dashboard</li>
+                  <li>User authentication</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Business Web Application"
+                  data-package-price="₹15,000+"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Starting price</p>
+                <h3>Admin Dashboard</h3>
+                <p class="service-price">₹12,000+</p>
+                <p class="service-timeline">Starting price</p>
+                <p>Dashboard for managing data and operations.</p>
+                <ul>
+                  <li>Dashboard overview</li>
+                  <li>Data management</li>
+                  <li>Charts and analytics</li>
+                  <li>User management</li>
+                  <li>Reports</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Admin Dashboard"
+                  data-package-price="₹12,000+"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Starting price</p>
+                <h3>Customer Relationship Management (CRM)</h3>
+                <p class="service-price">₹20,000+</p>
+                <p class="service-timeline">Starting price</p>
+                <p>
+                  Manage customers, leads, sales and follow-ups from one
+                  centralized platform.
+                </p>
+                <ul>
+                  <li>Lead and customer management</li>
+                  <li>Follow-up tracking</li>
+                  <li>Sales pipeline</li>
+                  <li>Activity history</li>
+                  <li>Reports and analytics</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Customer Relationship Management (CRM)"
+                  data-package-price="₹20,000+"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Starting price</p>
+                <h3>Business Management System</h3>
+                <p class="service-price">₹25,000+</p>
+                <p class="service-timeline">Starting price</p>
+                <p>
+                  Organize daily business operations with a custom management
+                  solution.
+                </p>
+                <ul>
+                  <li>Employee management</li>
+                  <li>Task and project tracking</li>
+                  <li>Department management</li>
+                  <li>Business reports</li>
+                  <li>Role-based access</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Business Management System"
+                  data-package-price="₹25,000+"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Starting price</p>
+                <h3>Inventory Management</h3>
+                <p class="service-price">₹18,000+</p>
+                <p class="service-timeline">Starting price</p>
+                <p>
+                  Track products, stock levels and business inventory
+                  efficiently.
+                </p>
+                <ul>
+                  <li>Product management</li>
+                  <li>Stock tracking</li>
+                  <li>Purchase and sales records</li>
+                  <li>Low-stock alerts</li>
+                  <li>Inventory reports</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Inventory Management"
+                  data-package-price="₹18,000+"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+            </div>
+          </div>
+          <div class="service-category">
+            <h3 class="section-title service-category-title">
+              Maintenance Plans
+            </h3>
+            <div class="services-grid">
+              <article class="service-card glass-panel">
+                <p class="service-status">Monthly</p>
+                <h3>Basic</h3>
+                <p class="service-price">₹999 / month</p>
+                <p class="service-timeline">Monthly</p>
+                <p>Basic technical support for your website.</p>
+                <ul>
+                  <li>Basic technical support</li>
+                  <li>Minor bug fixes</li>
+                  <li>Basic monitoring</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Basic"
+                  data-package-price="₹999 / month"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Monthly</p>
+                <h3>Standard</h3>
+                <p class="service-price">₹1,999 / month</p>
+                <p class="service-timeline">Monthly</p>
+                <p>Priority support with regular checks.</p>
+                <ul>
+                  <li>Priority support</li>
+                  <li>Bug fixes</li>
+                  <li>Database checks</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Standard"
+                  data-package-price="₹1,999 / month"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+              <article class="service-card glass-panel">
+                <p class="service-status">Monthly</p>
+                <h3>Premium</h3>
+                <p class="service-price">₹3,999 / month</p>
+                <p class="service-timeline">Monthly</p>
+                <p>Priority assistance with security and backups.</p>
+                <ul>
+                  <li>Priority assistance</li>
+                  <li>Security updates</li>
+                  <li>Regular backups</li>
+                </ul>
+                <p class="service-terms">
+                  Delivery timeline, revision rounds, payment milestones and
+                  ownership: agreed in your proposal.
+                </p>
+                <a
+                  class="btn btn-small btn-primary service-cta"
+                  href="contact.html#contact-form"
+                  data-package-cta
+                  data-package-name="Premium"
+                  data-package-price="₹3,999 / month"
+                  data-package-terms="Delivery timeline, revision rounds, payment milestones and ownership: agreed in your proposal."
+                  >Request this package</a
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="testimonials"
+        class="testimonials"
+        aria-labelledby="testimonials-title"
+      >
+        <h2 class="section-title" id="testimonials-title">
+          Client <span>Feedback</span>
+        </h2>
+        <p class="section-intro" data-testimonials-intro>
+          Feedback from clients I have worked with. Open the linked site to see
+          the work.
+        </p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Hotel websites</p>
+            <blockquote>
+              We had a great experience working with him on the development of
+              our hotel website. He understood our requirements perfectly and
+              transformed our vision into a professional, attractive, and
+              user-friendly website. His dedication, creativity, attention to
+              detail, and commitment to delivering quality work are truly
+              appreciable. He was supportive throughout the process and ensured
+              that everything was completed smoothly. Really happy with his work
+              and efforts. Highly recommended for anyone looking for
+              professional website design and development services.
+            </blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Shubham Sharma</span>
+              <span class="testimonial-context"
+                >Dev Shelter / The Bohoo99 · Hotel websites</span
+              >
+              <a
+                href="https://thebohoo99.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >thebohoo99.com</a
+              >
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Law firm website</p>
+            <blockquote>
+              Excellent work and outstanding service! They understood our
+              requirements and designed the website exactly according to our
+              preferences. They are equally excellent at managing and
+              maintaining the website. Very professional, responsive, creative,
+              and committed to their work. Truly appreciate their efforts and
+              would definitely recommend them!.
+            </blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Adv. I. M. Pathan</span>
+              <span class="testimonial-context"
+                >Iustitia Law Firm · Law firm website</span
+              >
+              <a
+                href="https://iustitialawfirm.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >iustitialawfirm.com</a
+              >
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Website</p>
+            <blockquote>
+              Thanks to Prasad for bringing our website to life! They made the
+              entire design and development process stress-free, turned our
+              ideas into a clean, professional site, and were super responsive
+              to every tweak along the way.
+            </blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Padmavati Mitra Mandal</span>
+              <span class="testimonial-context"
+                >Padmavati Mitra Mandal · Website</span
+              >
+              <a
+                href="http://padmavatimitramandal.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >padmavatimitramandal.com</a
+              >
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <blockquote>
+              I've had a great experience working with Prasad on website
+              development projects for my clients. He understands the
+              requirements well, is technically sound, and is always supportive
+              throughout the development process. What I particularly appreciate
+              is his willingness to understand specific client requirements,
+              attention to detail, and commitment to delivering quality work.
+              The overall coordination and communication have been smooth,
+              making it easy for me to manage projects and deliver a good
+              experience to my clients. I look forward to continuing our
+              association and working together on many more projects. Highly
+              recommended for anyone looking for a reliable and professional
+              website developer!
+            </blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">DigiConnex</span>
+            </p>
+          </article>
+        </div>
+      </section>
+      
+    </main>
+    <footer>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p class="footer-cta">Find me online:</p>
+        <ul class="social-links footer-links">
+          <li>
+            <a
+              href="https://github.com/prasad-droid"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fab fa-github" aria-hidden="true"></i> GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/prasad-kalvikatti/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              LinkedIn</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/justt.prasad"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a
+            >
+          </li>
+        </ul>
+        <p class="footer-copy">
+          &copy; <span id="year">2026</span> Prasad Kalvikatti. All rights
+          reserved.
+        </p>
+      </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

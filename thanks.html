@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Message received | Prasad Kalvikatti</title>
+    <meta name="description" content="Your enquiry has been received. Prasad Kalvikatti replies within 24 hours." />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/thanks.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta property="og:title" content="Message received | Prasad Kalvikatti" />
+    <meta property="og:description" content="Your enquiry has been received. Prasad Kalvikatti replies within 24 hours." />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/thanks.html" />
+    <meta property="og:image" content="https://prasad-droid.netlify.app/assets/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Message received | Prasad Kalvikatti" />
+    <meta name="twitter:description" content="Your enquiry has been received. Prasad Kalvikatti replies within 24 hours." />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+  <body class="page-thanks">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg viewBox="0 0 64 64" focusable="false" role="presentation" aria-hidden="true">
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button class="accent-trigger" id="accent-toggle" type="button" aria-expanded="false" aria-controls="accent-menu" aria-label="Change accent colour">
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+            <div class="accent-menu" id="accent-menu" role="group" aria-label="Accent colour" hidden>
+              <p class="accent-menu-label">Accent</p>
+              <button class="accent-swatch" type="button" data-accent="cyan" aria-pressed="true"><span class="accent-swatch-dot" data-accent="cyan" aria-hidden="true"></span><span class="accent-swatch-name">Blue</span></button>
+              <button class="accent-swatch" type="button" data-accent="violet" aria-pressed="false"><span class="accent-swatch-dot" data-accent="violet" aria-hidden="true"></span><span class="accent-swatch-name">Violet</span></button>
+              <button class="accent-swatch" type="button" data-accent="emerald" aria-pressed="false"><span class="accent-swatch-dot" data-accent="emerald" aria-hidden="true"></span><span class="accent-swatch-name">Emerald</span></button>
+              <button class="accent-swatch" type="button" data-accent="amber" aria-pressed="false"><span class="accent-swatch-dot" data-accent="amber" aria-hidden="true"></span><span class="accent-swatch-name">Amber</span></button>
+            </div>
+          </div>
+        </div>
+
+        <button class="hamburger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="hero-role">Thank you</p>
+          <h1 id="page-title">Your message is with me.</h1>
+          <p class="page-hero-summary">Your enquiry has been received. Prasad Kalvikatti replies within 24 hours. If you need to add anything, email <a href="mailto:prasadkalvikatti@gmail.com">prasadkalvikatti@gmail.com</a>.</p>
+          <p class="availability" data-availability>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="availability-text">Available — reply in 24h</span>
+        </p>
+        </div>
+      </section>
+
+      <section id="thanks" class="policy" aria-labelledby="thanks-title">
+        <h2 class="section-title" id="thanks-title">What happens <span>next</span></h2>
+        <div class="policy-body">
+          <div class="policy-section">
+            <h2>I reply within 24 hours</h2>
+            <p>I read every enquiry myself and reply with any questions, next steps and a written proposal where needed.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Need to add a detail?</h2>
+            <p>Send a follow-up to <a href="mailto:prasadkalvikatti@gmail.com">prasadkalvikatti@gmail.com</a> and include your original message so I can connect the two.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Back to the site</h2>
+            <p><a href="index.html">Home</a> · <a href="projects.html">Projects</a> · <a href="services.html">Services</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li><a href="https://github.com/prasad-droid" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/prasad-kalvikatti/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/justt.prasad" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Prasad Kalvikatti. All rights reserved.</p>
+    </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

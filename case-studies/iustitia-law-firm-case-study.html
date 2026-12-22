@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Iustitia Law Chambers — law firm website | Case Study | Prasad Kalvikatti</title>
+    <meta name="description" content="A website for a law chamber with offices in Mumbai, Bengaluru and Delhi." />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/case-studies/iustitia-law-firm-case-study.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta property="og:title" content="Iustitia Law Chambers — law firm website | Case Study | Prasad Kalvikatti" />
+    <meta property="og:description" content="A website for a law chamber with offices in Mumbai, Bengaluru and Delhi." />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/case-studies/iustitia-law-firm-case-study.html" />
+    <meta property="og:image" content="https://prasad-droid.netlify.app/assets/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Iustitia Law Chambers — law firm website | Case Study | Prasad Kalvikatti" />
+    <meta name="twitter:description" content="A website for a law chamber with offices in Mumbai, Bengaluru and Delhi." />
+
+    <link rel="icon" href="../assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/images/icon-192.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../assets/fonts/Poppins-600.woff2"
+    />
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="../js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="../css/style.css?v=2.0.0" />
+  </head>
+  <body class="page-case-study">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg viewBox="0 0 64 64" focusable="false" role="presentation" aria-hidden="true">
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="../index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button class="accent-trigger" id="accent-toggle" type="button" aria-expanded="false" aria-controls="accent-menu" aria-label="Change accent colour">
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+            <div class="accent-menu" id="accent-menu" role="group" aria-label="Accent colour" hidden>
+              <p class="accent-menu-label">Accent</p>
+              <button class="accent-swatch" type="button" data-accent="cyan" aria-pressed="true"><span class="accent-swatch-dot" data-accent="cyan" aria-hidden="true"></span><span class="accent-swatch-name">Blue</span></button>
+              <button class="accent-swatch" type="button" data-accent="violet" aria-pressed="false"><span class="accent-swatch-dot" data-accent="violet" aria-hidden="true"></span><span class="accent-swatch-name">Violet</span></button>
+              <button class="accent-swatch" type="button" data-accent="emerald" aria-pressed="false"><span class="accent-swatch-dot" data-accent="emerald" aria-hidden="true"></span><span class="accent-swatch-name">Emerald</span></button>
+              <button class="accent-swatch" type="button" data-accent="amber" aria-pressed="false"><span class="accent-swatch-dot" data-accent="amber" aria-hidden="true"></span><span class="accent-swatch-name">Amber</span></button>
+            </div>
+          </div>
+        </div>
+
+        <button class="hamburger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="hero-role">Case Study · Web Development</p>
+          <h1 id="page-title">Iustitia Law Chambers — law firm website</h1>
+          <p class="page-hero-summary">A website for a law chamber with offices in Mumbai, Bengaluru and Delhi.</p>
+          <p class="availability" data-availability>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="availability-text">Available — reply in 24h</span>
+        </p>
+        </div>
+      </section>
+
+      <section id="case-study" class="case-study" aria-labelledby="case-study-title">
+        <div class="case-study-inner reveal">
+          <figure class="case-study-figure">
+            <img src="../assets/images/project-httpsiustitialawfirm.png" alt="Iustitia Law Chambers website" loading="lazy" decoding="async" width="1200" height="675" />
+            <figcaption>Iustitia Law Firm — Web Development</figcaption>
+          </figure>
+
+          <div class="case-study-copy">
+            <h2 class="section-title" id="case-study-title">What Went Into <span>Iustitia Law Firm</span></h2>
+            
+
+            <h3>The brief</h3>
+            <p>The chamber needed a single site that represented its practice and made its three office locations clear to prospective clients.</p>
+
+            <h3>My role</h3>
+            <p>I developed the website from the provided content and structure, handling the build and the multi-office presentation.</p>
+
+            <h3>How I approached it</h3>
+            <ol>
+              <li>Turned the chamber’s content into a clear page structure.</li>
+              <li>Built the site so the Mumbai, Bengaluru and Delhi offices were easy to find.</li>
+              <li>Checked the finished pages across screen sizes before launch.</li>
+            </ol>
+
+            <h3>What shipped</h3>
+            <p>A live website for Iustitia Law Chambers LLP covering the firm and its three offices.</p>
+
+            <p class="case-study-note">This case study describes my role and process. No client-acquisition figures are claimed.</p>
+
+            <div class="cta-group">
+        <a class="btn btn-primary" href="https://iustitialawfirm.com/" target="_blank" rel="noopener noreferrer">Live site</a>
+              <a class="btn btn-secondary" href="../contact.html#contact-form">Discuss a similar project</a>
+              <a class="btn btn-secondary" href="../projects.html">All projects</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../services.html">Services</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li><a href="https://github.com/prasad-droid" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/prasad-kalvikatti/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/justt.prasad" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Prasad Kalvikatti. All rights reserved.</p>
+    </footer>
+    <script src="../js/site-loader.js?v=2.0.0" defer></script>
+    <script src="../js/main.js?v=2.0.0" defer></script>
+    <script src="../js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

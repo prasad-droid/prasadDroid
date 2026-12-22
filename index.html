@@ -48,7 +48,7 @@
     />
     <meta
       property="og:description"
-      content="Full-stack developer in Mumbai building production web apps with React, Node.js, Python and Firebase."
+      content="Full-stack developer in Mumbai building production web apps with React, Node.js, Python and Firebase. View projects, resume and contact details."
     />
     <meta property="og:url" content="https://prasad-droid.netlify.app/" />
     <meta
@@ -68,7 +68,7 @@
     />
     <meta
       name="twitter:description"
-      content="Full-stack Developer in Mumbai building production web apps with React, Node.js, Python and Firebase."
+      content="Full-stack developer in Mumbai building production web apps with React, Node.js, Python and Firebase. View projects, resume and contact details."
     />
     <meta
       name="twitter:image"
@@ -99,7 +99,9 @@
             "@id": "https://prasad-droid.netlify.app/#profile",
             "url": "https://prasad-droid.netlify.app/",
             "name": "Prasad Kalvikatti | Full-Stack Developer",
-            "about": { "@id": "https://prasad-droid.netlify.app/#person" }
+            "about": {
+              "@id": "https://prasad-droid.netlify.app/#person"
+            }
           },
           {
             "@type": "Person",
@@ -134,6 +136,12 @@
               "https://www.linkedin.com/in/prasad-kalvikatti/",
               "https://www.instagram.com/justt.prasad"
             ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://prasad-droid.netlify.app/#website",
+            "url": "https://prasad-droid.netlify.app/",
+            "name": "Prasad Kalvikatti"
           }
         ]
       }
@@ -182,12 +190,12 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       />
     </noscript>
-    <script src="js/load-css.js?v=1.5.1"></script>
+    <script src="js/load-css.js?v=2.0.0"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=1.5.3" />
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
   </head>
 
-  <body>
+  <body class="page-home">
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <div class="preloader" id="preloader" aria-hidden="true">
@@ -215,15 +223,14 @@
 
     <header>
       <nav class="navbar" aria-label="Primary">
-        <a class="logo" href="#home">Prasad Kalvikatti</a>
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
 
         <ul class="nav-links" id="nav-menu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
 
         <div>
@@ -332,16 +339,27 @@
       <!-- Hero -->
       <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="hero-content reveal">
-          <p class="hero-role">Full-Stack Developer</p>
-          <h1 id="hero-title">Prasad Kalvikatti</h1>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <p class="availability" data-availability><span class="dot" aria-hidden="true"></span><span class="availability-text">Available — reply in 24h</span></p>
+          <p class="hero-role">Freelance Web Developer in Mumbai</p>
+          <h1 id="hero-title">Websites and web apps built for <span class="hero-accent">real business use</span>.</h1>
           <p class="hero-summary">
-            I'm a full-stack developer based in Mumbai, building production web
-            apps with React, Node.js, Python and Firebase.
+            I design and build fast, maintainable websites and web apps for businesses
+            — from landing pages to full-stack products. Clear scope, direct communication,
+            and support after launch.
           </p>
 
           <div class="cta-group">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-secondary">Email Me</a>
+            <a href="contact.html" class="btn btn-primary">Request a quote</a>
+            <a href="projects.html" class="btn btn-secondary">See my work</a>
           </div>
 
           <ul class="social-links">
@@ -390,7 +408,7 @@
         </div>
       </section>
 
-      <!-- About -->
+      <!-- About teaser -->
       <section id="about" class="about" aria-labelledby="about-title">
         <h2 class="section-title" id="about-title">About <span>Me</span></h2>
         <div class="about-container reveal">
@@ -401,29 +419,10 @@
               and I care about shipping them in a way that stays fast and
               maintainable after launch.
             </p>
-            <p>
-              Most of my work sits in the React / Node.js and Python / Django
-              range, with SQL and Firebase behind them. You can follow along on
-              GitHub as
-              <span class="mono-text">prasad-droid</span>.
-            </p>
-
             <dl class="about-facts">
               <div>
                 <dt>Based in</dt>
                 <dd>Mumbai, India</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>
-                  <a href="mailto:prasadkalvikatti@gmail.com"
-                    >prasadkalvikatti@gmail.com</a
-                  >
-                </dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+919022428111">+91 90224 28111</a></dd>
               </div>
               <div>
                 <dt>Focus</dt>
@@ -441,108 +440,18 @@
                 </dd>
               </div>
             </dl>
+            <div class="cta-group">
+              <a href="about.html" class="btn btn-secondary">More about me</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Experience -->
-      <section
-        id="experience"
-        class="experience"
-        aria-labelledby="experience-title"
-      >
-        <h2 class="section-title" id="experience-title">
-          Work <span>Experience</span>
-        </h2>
-        <div class="timeline reveal">
-          <div class="timeline-item">
-            <h3>Full-Stack Developer</h3>
-            <p class="timeline-org">PSMCodes</p>
-            <p class="timeline-meta">
-              2023 &ndash; Present &middot; Web Agency
-            </p>
-            <p class="timeline-desc">Build and ship client web applications.</p>
-          </div>
-
-          <div class="timeline-item">
-            <h3>Programming Instructor</h3>
-            <p class="timeline-org">Advantech</p>
-            <p class="timeline-meta">2020 &ndash; 2023</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects -->
-      <section id="projects" class="projects" aria-labelledby="projects-title">
-        <h2 class="section-title" id="projects-title">
+      <!-- Featured work -->
+      <section id="featured" class="projects" aria-labelledby="featured-title">
+        <h2 class="section-title" id="featured-title">
           Featured <span>Projects</span>
         </h2>
-
-        <div
-          class="project-filters"
-          role="group"
-          aria-label="Filter projects by category"
-        >
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="all"
-            aria-pressed="true"
-          >
-            All
-          </button>
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="web-development"
-            aria-pressed="false"
-          >
-            Web Development
-          </button>
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="web-design"
-            aria-pressed="false"
-          >
-            Web Design
-          </button>
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="application"
-            aria-pressed="false"
-          >
-            Application
-          </button>
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="wordpress"
-            aria-pressed="false"
-          >
-            WordPress
-          </button>
-          <button
-            class="filter-btn"
-            type="button"
-            data-filter="side-projects"
-            aria-pressed="false"
-          >
-            Side Project
-          </button>
-        </div>
-
-        <!-- Announces the filtered count so the buttons are not just visual toggles. -->
-        <p
-          class="filter-status mono-text"
-          id="filter-status"
-          role="status"
-          aria-live="polite"
-        >
-          18 projects
-        </p>
-
         <div class="projects-grid reveal">
           <article
             class="project-card glass-panel"
@@ -562,10 +471,10 @@
               <h3>Solar System</h3>
               <p class="project-category">Web Development</p>
               <p class="project-desc">
-                Interactive planet picker built with SVG and CSS animation.
-                An arc navigator steps through the eight planets, each with
-                its own facts and imagery, and headings animate in with a
-                text-scramble effect.
+                Interactive planet picker built with SVG and CSS animation. An
+                arc navigator steps through the eight planets, each with its own
+                facts and imagery, and headings animate in with a text-scramble
+                effect.
               </p>
               <ul class="project-stack" aria-label="Technologies used">
                 <li class="skill-tag">HTML5</li>
@@ -600,10 +509,10 @@
               <h3>CX Card Scanner</h3>
               <p class="project-category">Application</p>
               <p class="project-desc">
-                Cross-platform mobile app that scans customer ID cards and
-                logs the scans. Firebase Authentication handles sign-in and
-                account creation, and a Firestore-backed leaderboard ranks
-                companies by month.
+                Cross-platform mobile app that scans customer ID cards and logs
+                the scans. Firebase Authentication handles sign-in and account
+                creation, and a Firestore-backed leaderboard ranks companies by
+                month.
               </p>
               <ul class="project-stack" aria-label="Technologies used">
                 <li class="skill-tag">React Native</li>
@@ -632,10 +541,10 @@
               <h3>Bohoo99</h3>
               <p class="project-category">WordPress</p>
               <p class="project-desc">
-                Website for a boutique guest house, with pages for the
-                property, gallery and services. Enquiries route straight to a
-                WhatsApp chat from a floating widget, so guests can reach the
-                team without a contact form.
+                Website for a boutique guest house, with pages for the property,
+                gallery and services. Enquiries route straight to a WhatsApp
+                chat from a floating widget, so guests can reach the team
+                without a contact form.
               </p>
               <ul class="project-stack" aria-label="Technologies used">
                 <li class="skill-tag">WordPress</li>
@@ -644,6 +553,7 @@
                 <li class="skill-tag">JavaScript</li>
               </ul>
               <div class="project-actions">
+                <a href="case-studies/bohoo99-case-study.html" class="btn btn-small btn-secondary">Case study</a>
                 <a
                   href="https://thebohoo99.com/"
                   target="_blank"
@@ -654,833 +564,100 @@
               </div>
             </div>
           </article>
-
-          <article class="project-card glass-panel" data-category="wordpress">
-            <div class="project-img">
-              <img
-                src="assets/images/project-devshelter.jpg"
-                alt="Dev Shelter WordPress site"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Dev Shelter</h3>
-              <p class="project-category">WordPress</p>
-              <p class="project-desc">
-                Website for a Mumbai serviced-apartment and aparthotel
-                operator. An availability search takes location, check-in and
-                check-out dates and guest counts, then lists matching
-                properties; individual locations have their own detail pages.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">PHP</li>
-                <li class="skill-tag">Bootstrap 5</li>
-                <li class="skill-tag">jQuery</li>
-                <li class="skill-tag">Owl Carousel</li>
-                <li class="skill-tag">Google Tag Manager</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://devshelter.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-panel" data-category="wordpress">
-            <div class="project-img">
-              <img
-                src="assets/images/project-desibiz.jpg"
-                alt="DesiBiz WordPress site"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>DesiBiz</h3>
-              <p class="project-category">WordPress</p>
-              <p class="project-desc">
-                Business directory for the Indian community in the
-                Netherlands, letting people find verified local trades and
-                service providers. Built as a server-rendered React app with
-                hand-rolled organisation structured data.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">Next.js</li>
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Tailwind CSS</li>
-                <li class="skill-tag">JSON-LD</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://desibiz.nl/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="side-projects"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-7.jpg"
-                alt="Weather web app showing a forecast"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Weather Web App</h3>
-              <p class="project-category">Side Project</p>
-              <p class="project-desc">
-                City-search weather app. Type a city to pull the current
-                conditions and temperature, with a details panel covering
-                cloud cover, humidity, wind, pressure and the daily
-                min/max, plus shortcuts for recent searches.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">HTML5</li>
-                <li class="skill-tag">CSS3</li>
-                <li class="skill-tag">JavaScript</li>
-                <li class="skill-tag">jQuery</li>
-                <li class="skill-tag">REST API</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://weather4cast.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="side-projects"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-9.png"
-                alt="Quiz application question screen"
-                loading="lazy"
-                decoding="async"
-                width="1366"
-                height="768"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Quiz Web App</h3>
-              <p class="project-category">Side Project</p>
-              <p class="project-desc">
-                Trivia quiz with a category and difficulty picker before play
-                starts. Questions pull from a public question API, the player
-                tracks their score across the round, and the game can be
-                restarted at any point.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">HTML5</li>
-                <li class="skill-tag">CSS3</li>
-                <li class="skill-tag">JavaScript</li>
-                <li class="skill-tag">jQuery</li>
-                <li class="skill-tag">REST API</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://quiz-app-psi-gules.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="side-projects"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-5.png"
-                alt="WhatsApp message generator interface"
-                loading="lazy"
-                decoding="async"
-                width="1366"
-                height="768"
-              />
-            </div>
-            <div class="project-info">
-              <h3>WhatsApp Message Generator</h3>
-              <p class="project-category">Side Project</p>
-              <p class="project-desc">
-                Single-page tool that opens a WhatsApp chat from a typed
-                number without saving the contact first. Validation is
-                inline, and the send button hands off to the WhatsApp web
-                link.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">HTML5</li>
-                <li class="skill-tag">CSS3</li>
-                <li class="skill-tag">JavaScript</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://sendmessage0.netlify.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="side-projects"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-morsetype.png"
-                alt="Morse code converter interface"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="685"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Morse Code Converter</h3>
-              <p class="project-category">Side Project</p>
-              <p class="project-desc">
-                Morse code typing trainer in the style of a speed test. Live
-                speed and accuracy readouts run against a timer, with time
-                and word-count modes, adjustable 15 to 120 second rounds, and
-                toggles for letters, numbers and punctuation alongside a
-                tap-to-hear input area.
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">HTML5</li>
-                <li class="skill-tag">CSS3</li>
-                <li class="skill-tag">JavaScript</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://morse-type.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-panel" data-category="web-design">
-            <div class="project-img">
-              <img
-                src="assets/images/project-kesarkar-overseas.jpg"
-                alt="Kesarkar Overseas export company website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Kesarkar Overseas</h3>
-              <p class="project-category">Web Design</p>
-              <p class="project-desc">
-                Export website for an Indian trading company, covering product
-                sourcing, quality assurance and worldwide shipping.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">WordPress</li>
-                <li class="skill-tag">Elementor</li>
-                <li class="skill-tag">jQuery</li>
-                <li class="skill-tag">Google Analytics</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://kesarkaroverseas.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="web-development"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-lydia-linens.jpg"
-                alt="Lydia Linens hospitality linen website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Lydia Linens</h3>
-              <p class="project-category">Web Development</p>
-              <p class="project-desc">
-                Marketing site for a hospitality linen manufacturer and exporter
-                - cotton terry towels, bathrobes, bath mats and private-label
-                hotel linen.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">CSS3</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://lydialinens.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="web-development"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-triveda-exports.jpg"
-                alt="Triveda Exports terry towel exporter website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Triveda Exports</h3>
-              <p class="project-category">Web Development</p>
-              <p class="project-desc">
-                Export website for a terry towel and hospitality textile
-                manufacturer, with a product catalogue and a bulk-inquiry path.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">React Router</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Netlify</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://trivedaexports.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="web-development"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-aavira-global-axis.jpg"
-                alt="Aavira Global Axis agro export website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Aavira Global Axis</h3>
-              <p class="project-category">Web Development</p>
-              <p class="project-desc">
-                Product-led agro export site covering turmeric, dry fruits,
-                vermicompost and fresh produce, with a founder section and
-                enquiry routes.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Font Awesome</li>
-                <li class="skill-tag">Google Analytics</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://aaviraglobalaxis.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-panel" data-category="web-design">
-            <div class="project-img">
-              <img
-                src="assets/images/project-primeroute-agencies.jpg"
-                alt="Prime Route Agencies export website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Prime Route Agencies</h3>
-              <p class="project-category">Web Design</p>
-              <p class="project-desc">
-                Single-page export site for a trading agency, presenting
-                turmeric, makhana, fennel seed and pineapple alongside
-                buyer-facing trust signals.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Tailwind CSS</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Lucide Icons</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://primerouteagencies.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-panel" data-category="web-design">
-            <div class="project-img">
-              <img
-                src="assets/images/project-sevenknc-global-exim.jpg"
-                alt="SevenKNC Global Exim dehydrated food products website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>SevenKNC Global Exim</h3>
-              <p class="project-category">Web Design</p>
-              <p class="project-desc">
-                B2B site for a dehydrated onion, garlic, ginger and moringa
-                exporter, listing the product portfolio, industries served and
-                the export process.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Google Maps</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://sevenkncglobalexim.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="web-development"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-vinexa-global-enterprises.jpg"
-                alt="Vinexa Global Enterprises merchant exporter website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Vinexa Global Enterprises</h3>
-              <p class="project-category">Web Development</p>
-              <p class="project-desc">
-                Merchant exporter and sourcing site spanning cereals, pulses,
-                spices and engineering products, with a downloadable product
-                catalogue.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">React Router</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">Netlify</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://vinexaglobalenterprises.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="project-card glass-panel"
-            data-category="web-development"
-          >
-            <div class="project-img">
-              <img
-                src="assets/images/project-satbhai-exim.jpg"
-                alt="Satbhai Exim tote bag exporter website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Satbhai Exim</h3>
-              <p class="project-category">Web Development</p>
-              <p class="project-desc">
-                Multi-page tote bag exporter site with a product range,
-                custom-printing and private-label sections, plus an
-                industries-served page.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">React Router</li>
-                <li class="skill-tag">Vite</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://satbhaiexim.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-panel" data-category="web-design">
-            <div class="project-img">
-              <img
-                src="assets/images/project-varidian-exim.jpg"
-                alt="Varidian Exim agricultural products website"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="675"
-              />
-            </div>
-            <div class="project-info">
-              <h3>Varidian Exim</h3>
-              <p class="project-category">Web Design</p>
-              <p class="project-desc">
-                Agricultural export site for onions, tomatoes and other produce,
-                walking the sourcing-to-delivery process and who the exporter
-                serves.
-                <!-- CONTENT: your role on this build and one outcome you can defend. -->
-              </p>
-              <ul class="project-stack" aria-label="Technologies used">
-                <li class="skill-tag">React</li>
-                <li class="skill-tag">Vite</li>
-                <li class="skill-tag">CSS3</li>
-              </ul>
-              <div class="project-actions">
-                <a
-                  href="https://varidianexim.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-small"
-                  >Live site</a
-                >
-              </div>
-            </div>
-          </article>
         </div>
-
-        <!-- Collapses the grid to its first six cards. The button ships hidden
-             and the cards ship visible, so a visitor without JavaScript still
-             gets all eighteen and is never shown a control that cannot work. -->
         <div class="projects-more">
-          <button
-            class="projects-more-btn"
-            type="button"
-            id="projects-more-btn"
-            aria-expanded="false"
-            hidden
-          >
-            Show more
-          </button>
+          <a href="projects.html" class="btn btn-primary">View all projects</a>
         </div>
       </section>
 
-      <!-- Skills -->
+      <!-- Client feedback -->
       <section
-        id="skills"
-        class="skills-section"
-        aria-labelledby="skills-title"
+        id="testimonials"
+        class="testimonials"
+        aria-labelledby="testimonials-title"
       >
-        <h2 class="section-title" id="skills-title">Skills</h2>
-        <div class="skills reveal">
-          <div class="skill-group glass-panel">
-            <h3>Frontend</h3>
-            <ul class="skill-tags">
-              <li class="skill-tag">React</li>
-              <li class="skill-tag">JavaScript (ES6+)</li>
-              <li class="skill-tag">HTML5</li>
-              <li class="skill-tag">CSS3</li>
-              <li class="skill-tag">Bootstrap</li>
-            </ul>
-          </div>
-          <div class="skill-group glass-panel">
-            <h3>Backend</h3>
-            <ul class="skill-tags">
-              <li class="skill-tag">Node.js</li>
-              <li class="skill-tag">Python</li>
-              <li class="skill-tag">Django</li>
-              <li class="skill-tag">PHP</li>
-              <li class="skill-tag">REST APIs</li>
-            </ul>
-          </div>
-          <div class="skill-group glass-panel">
-            <h3>Data &amp; Services</h3>
-            <ul class="skill-tags">
-              <li class="skill-tag">SQL</li>
-              <li class="skill-tag">Firebase</li>
-              <li class="skill-tag">MongoDb</li>
-            </ul>
-          </div>
-          <div class="skill-group glass-panel">
-            <h3>UI / UX &amp; Design</h3>
-            <ul class="skill-tags">
-              <li class="skill-tag">Figma</li>
-              <li class="skill-tag">Photoshop</li>
-              <li class="skill-tag">Illustrator</li>
-            </ul>
-          </div>
-          <div class="skill-group glass-panel">
-            <h3>Tooling &amp; Workflow</h3>
-            <ul class="skill-tags">
-              <li class="skill-tag">Git</li>
-              <li class="skill-tag">GitHub</li>
-              <li class="skill-tag">Netlify</li>
-              <li class="skill-tag">Vercel</li>
-            </ul>
-          </div>
+        <h2 class="section-title" id="testimonials-title">
+          Client <span>Feedback</span>
+        </h2>
+        <div class="testimonials-grid">
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Hotel websites</p>
+            <blockquote>We had a great experience working with him on the development of our hotel website. He understood our requirements perfectly and transformed our vision into a professional, attractive, and user-friendly website. His dedication, creativity, attention to detail, and commitment to delivering quality work are truly appreciable. He was supportive throughout the process and ensured that everything was completed smoothly. Really happy with his work and efforts. Highly recommended for anyone looking for professional website design and development services.</blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Shubham Sharma</span>
+            <span class="testimonial-context">Dev Shelter / The Bohoo99 · Hotel websites</span>
+            <a href="https://thebohoo99.com/" target="_blank" rel="noopener noreferrer">thebohoo99.com</a>
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Law firm website</p>
+            <blockquote>Excellent work and outstanding service! They understood our requirements and designed the website exactly according to our preferences. They are equally excellent at managing and maintaining the website. Very professional, responsive, creative, and committed to their work. Truly appreciate their efforts and would definitely recommend them!.</blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Adv. I. M. Pathan</span>
+            <span class="testimonial-context">Iustitia Law Firm · Law firm website</span>
+            <a href="https://iustitialawfirm.com/" target="_blank" rel="noopener noreferrer">iustitialawfirm.com</a>
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <p class="testimonial-project">Website</p>
+            <blockquote>Thanks to Prasad for bringing our website to life! They made the entire design and development process stress-free, turned our ideas into a clean, professional site, and were super responsive to every tweak along the way.</blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">Padmavati Mitra Mandal</span>
+            <span class="testimonial-context">Padmavati Mitra Mandal · Website</span>
+            <a href="http://padmavatimitramandal.com/" target="_blank" rel="noopener noreferrer">padmavatimitramandal.com</a>
+            </p>
+          </article>
+          <article class="testimonial-card glass-panel">
+            <blockquote>I've had a great experience working with Prasad on website development projects for my clients. He understands the requirements well, is technically sound, and is always supportive throughout the development process. What I particularly appreciate is his willingness to understand specific client requirements, attention to detail, and commitment to delivering quality work. The overall coordination and communication have been smooth, making it easy for me to manage projects and deliver a good experience to my clients. I look forward to continuing our association and working together on many more projects. Highly recommended for anyone looking for a reliable and professional website developer!</blockquote>
+            <p class="testimonial-meta">
+              <span class="testimonial-person">DigiConnex</span>
+            </p>
+          </article>
         </div>
       </section>
 
-      <!-- Contact -->
-      <section id="contact" class="contact" aria-labelledby="contact-title">
+      <!-- Contact call to action -->
+      <section
+        id="contact"
+        class="contact contact-cta"
+        aria-labelledby="contact-title"
+      >
         <h2 class="section-title" id="contact-title">
-          Get In <span>Touch</span>
+          Let's <span>Work Together</span>
         </h2>
-        <div class="contact-container glass-panel reveal">
-          <form id="contact-form" class="contact-form" novalidate>
-            <noscript>
-              <!-- Without JavaScript the form cannot submit via EmailJS, so give
-                             the visitor a route that always works. -->
-              <p class="form-hint">
-                The form needs JavaScript. Please email me directly at
-                <a href="mailto:prasadkalvikatti@gmail.com"
-                  >prasadkalvikatti@gmail.com</a
-                >
-              </p>
-            </noscript>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                autocomplete="name"
-                required
-                placeholder="Full name"
-              />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                required
-                placeholder="Email address"
-              />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                placeholder="Your message..."
-              ></textarea>
-            </div>
-
-            <!-- Honeypot: hidden from users, catches naive bots. -->
-            <div class="form-hp" aria-hidden="true">
-              <label for="company">Company</label>
-              <input
-                type="text"
-                id="company"
-                name="company"
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </div>
-
-            <button
-              type="submit"
-              id="submit-btn"
-              class="btn btn-primary submit-btn"
-            >
-              <span id="submit-label">Send Message</span>
-            </button>
-            <p
-              class="form-status"
-              id="form-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </form>
-
+        <div class="contact-container glass-panel">
           <div class="contact-info">
-            <h3>Contact Information</h3>
+            <h3>Have a project in mind?</h3>
+            <p class="identity-line" data-site="identity">Prasad Kalvikatti — Freelance Developer</p>
             <p>
-              Happy to talk about full-stack roles, freelance work, or a project
-              you have in mind.
+              I'm happy to talk about full-stack roles, freelance work, or a
+              project you have in mind.
             </p>
-            <ul>
-              <li>
-                <span class="contact-icon" aria-hidden="true"
-                  ><i class="fas fa-envelope"></i
-                ></span>
-                <a href="mailto:prasadkalvikatti@gmail.com"
-                  >prasadkalvikatti@gmail.com</a
-                >
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"
-                  ><i class="fas fa-phone-alt"></i
-                ></span>
-                <a href="tel:+919022428111">+91 90224 28111</a>
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"
-                  ><i class="fas fa-map-marker-alt"></i
-                ></span>
-                <span>Mumbai, India</span>
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"
-                  ><i class="fa-brands fa-linkedin"></i
-                ></span>
-                <a
-                  href="https://www.linkedin.com/in/prasad-kalvikatti/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >LinkedIn profile</a
-                >
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"
-                  ><i class="fab fa-github"></i
-                ></span>
-                <a
-                  href="https://github.com/prasad-droid"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >github.com/prasad-droid</a
-                >
-              </li>
-            </ul>
+            <div class="cta-group">
+              <a href="contact.html" class="btn btn-primary"
+                >Start a conversation</a
+              >
+              <a
+                href="mailto:prasadkalvikatti@gmail.com"
+                class="btn btn-secondary"
+                >Email me directly</a
+              >
+            </div>
           </div>
-        </div>
-
-        <div class="mapbox" id="mapbox">
-          <div class="map-facade" id="map-facade">
-            <p class="map-facade-title">Mumbai, India</p>
-            <p class="map-facade-note">
-              The interactive map is loaded on request to keep this page fast.
-            </p>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              id="map-load-btn"
-              aria-controls="map-region"
-            >
-              Load map
-            </button>
-            <a
-              class="map-facade-link"
-              id="map-direct-link"
-              href="https://www.google.com/maps/search/?api=1&amp;query=Mumbai%2C+India"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Or open in Google Maps
-            </a>
-          </div>
-          <div id="map-region" aria-live="polite"></div>
         </div>
       </section>
     </main>
 
     <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
       <p class="footer-cta">Find me online:</p>
       <ul class="social-links footer-links">
         <li>
@@ -1516,13 +693,8 @@
         reserved.
       </p>
     </footer>
-
-    <script
-      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
-      defer
-    ></script>
-    <script src="js/data.js?v=1.5.1" defer></script>
-    <script src="js/main.js?v=1.5.1" defer></script>
-    <script src="js/ai-build.js?v=1.5.3" defer></script>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
   </body>
 </html>

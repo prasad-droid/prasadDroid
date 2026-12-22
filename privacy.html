@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Privacy Policy | Prasad Kalvikatti</title>
+    <meta
+      name="description"
+      content="Draft Privacy Policy describing how this static portfolio handles contact-form, analytics and map data."
+    />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/privacy.html" />
+
+    <meta
+      name="google-site-verification"
+      content="CJ3RLXkSQOzXYStu5U7HDzy06M3VE1hHKdEwK1Qxea8"
+    />
+    <meta name="msvalidate.01" content="E28D4963300593CEACBE68891367A9F2" />
+    <meta name="p:domain_verify" content="72eb5e7b5ad03564c2e82de16a932afc" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta
+      property="og:title"
+      content="Privacy Policy | Prasad Kalvikatti"
+    />
+    <meta
+      property="og:description"
+      content="Draft Privacy Policy describing how this static portfolio handles contact-form, analytics and map data."
+    />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/privacy.html" />
+    <meta
+      property="og:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasad Kalvikatti - Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Privacy Policy | Prasad Kalvikatti"
+    />
+    <meta
+      name="twitter:description"
+      content="Draft Privacy Policy describing how this static portfolio handles contact-form, analytics and map data."
+    />
+    <meta
+      name="twitter:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0B0F19"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+         "@context": "https://schema.org",
+         "@graph": [
+            {
+               "@type": "WebPage",
+               "@id": "https://prasad-droid.netlify.app/privacy.html#webpage",
+               "url": "https://prasad-droid.netlify.app/privacy.html",
+               "name": "Privacy Policy | Prasad Kalvikatti",
+               "description": "Draft Privacy Policy describing how this static portfolio handles contact-form, analytics and map data.",
+               "about": {
+                  "@id": "https://prasad-droid.netlify.app/#person"
+               },
+               "isPartOf": {
+                  "@id": "https://prasad-droid.netlify.app/#website"
+               }
+            },
+            {
+               "@type": "Person",
+               "@id": "https://prasad-droid.netlify.app/#person",
+               "name": "Prasad Kalvikatti",
+               "alternateName": "prasad-droid",
+               "url": "https://prasad-droid.netlify.app/",
+               "image": "https://prasad-droid.netlify.app/assets/images/og-image.jpg",
+               "jobTitle": "Full-Stack Developer",
+               "email": "mailto:prasadkalvikatti@gmail.com",
+               "telephone": "+91-90224-28111",
+               "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Mumbai",
+                  "addressCountry": "IN"
+               },
+               "knowsAbout": [
+                  "React",
+                  "JavaScript",
+                  "Node.js",
+                  "Python",
+                  "Django",
+                  "PHP",
+                  "SQL",
+                  "Firebase",
+                  "REST APIs",
+                  "WordPress",
+                  "Git"
+               ],
+               "sameAs": [
+                  "https://github.com/prasad-droid",
+                  "https://www.linkedin.com/in/prasad-kalvikatti/",
+                  "https://www.instagram.com/justt.prasad"
+               ]
+            },
+            {
+               "@type": "WebSite",
+               "@id": "https://prasad-droid.netlify.app/#website",
+               "url": "https://prasad-droid.netlify.app/",
+               "name": "Prasad Kalvikatti"
+            }
+         ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TXBY5FEQRC"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-TXBY5FEQRC");
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+
+  <body class="page-privacy">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg
+            viewBox="0 0 64 64"
+            focusable="false"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+
+    <header>
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button
+              class="accent-trigger"
+              id="accent-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="Change accent colour"
+            >
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+
+            <div
+              class="accent-menu"
+              id="accent-menu"
+              role="group"
+              aria-label="Accent colour"
+              hidden
+            >
+              <p class="accent-menu-label">Accent</p>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="cyan"
+                aria-pressed="true"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="cyan"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Blue</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="violet"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="violet"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Violet</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="emerald"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="emerald"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Emerald</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="amber"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="amber"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Amber</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="hero-role">Legal</p>
+          <h1 id="page-title">Privacy Policy</h1>
+          <p class="page-hero-summary">How this website handles information.</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="policy" aria-labelledby="privacy-title">
+        <h2 class="section-title" id="privacy-title">Privacy Policy</h2>
+        <div class="policy-body">
+          <div class="policy-section">
+            <h2>Overview</h2>
+            <p>This website is a personal portfolio for Prasad Kalvikatti — Freelance Developer. It is designed to share information about services, projects and ways to get in touch.</p>
+            <p>This policy explains what information may be collected when you visit this site or contact me.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Information You Share</h2>
+            <p>The contact form on this site submits through Netlify Forms. Your name, email address and message are sent to Netlify and delivered to me so I can reply. This static site does not keep its own database of submissions.</p>
+            <p>If you contact me by email or phone, I receive the information you provide (such as your name, email address, phone number and project details) so I can respond to your enquiry.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Analytics</h2>
+            <p>This site uses Google Analytics to understand general website usage (such as pages visited and approximate device/browser information). Google Analytics may use cookies or similar technologies according to Google’s own policies.</p>
+            <p>You can control cookies through your browser settings.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Maps and Third-Party Services</h2>
+            <p>The contact page includes a Google Maps embed to show the general Mumbai area. Loading that map may allow Google to collect data as described in Google’s privacy policy.</p>
+            <p>The site also loads Font Awesome icons from cdnjs.cloudflare.com. These third-party services may receive technical data such as your IP address when their resources are loaded.</p>
+          </div>
+          <div class="policy-section">
+            <h2>How Information Is Used</h2>
+            <p>Information you share is used to respond to enquiries, discuss projects, provide services and communicate about requested work. I do not sell your personal information.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Data Retention</h2>
+            <p>Messages and project communications may be kept as needed to respond to enquiries, manage ongoing work and maintain business records. You can ask for your contact details to be updated or deleted by emailing prasadkalvikatti@gmail.com.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Contact</h2>
+            <p>For privacy-related questions or requests, contact: prasadkalvikatti@gmail.com.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li>
+          <a
+            href="https://github.com/prasad-droid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/prasad-kalvikatti/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/justt.prasad"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+          </a>
+        </li>
+      </ul>
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> Prasad Kalvikatti. All rights
+        reserved.
+      </p>
+    </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

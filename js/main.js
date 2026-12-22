@@ -7,14 +7,6 @@
 (function () {
     'use strict';
 
-    // EmailJS credentials. These are publishable keys (designed to be public);
-    // just keep the account restricted to your own domain in the EmailJS dashboard.
-    var EMAILJS = {
-        publicKey: 'ApgIcbqwp4oQpT8IK',
-        serviceId: 'service_m4p07fk',
-        templateId: 'template_8s7a4ua'
-    };
-
     var root = document.documentElement;
 
     /* ---------------------------------------------------------------- Theme */
@@ -202,7 +194,12 @@
 
     /* ------------------------------------------------- Active section link */
 
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    /* Multipage nav uses static aria-current="page". Keep the scroll spy for
+       any in-page hash links only so it does not strip page-level current
+       markers. */
+    var navLinks = Array.prototype.slice.call(
+        document.querySelectorAll('.nav-links a[href^="#"]')
+    );
     var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
 
     function markActive(id) {
@@ -216,10 +213,10 @@
         });
     }
 
-    if (sections.length && 'IntersectionObserver' in window) {
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
         var visible = {};
 
-        markActive('home');
+        markActive(sections[0].id);
 
         var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -317,22 +314,20 @@
 
     /* ------------------------------------------------------ Project filters */
 
-    /* The grid is collapsed to its first COLLAPSED_COUNT cards and grown with
-       the Show more disclosure, so the section reads as a shortlist rather than
-       an eighteen-card wall.
+    /* The grid is collapsed on the home page so it reads as a shortlist. The
+       dedicated Projects page shows every matching card from the start.
 
        The cap deliberately applies to the *filtered* set, not to the grid as a
-       whole. Picking a category that matches six cards or fewer shows all of
+       whole. Picking a category that matches the cap or fewer shows all of
        them and retires the button, instead of leaving a visitor to click
        "Show more" to reveal nothing.
 
        Ordering matters below: a card is tested against the cap before the
        running match total is incremented, so exactly the first
        COLLAPSED_COUNT matches survive. */
-    var COLLAPSED_COUNT = 6;
+    var COLLAPSED_COUNT = document.body.classList.contains('page-projects') ? Infinity : 6;
 
     var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-    var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
     var filterStatus = document.getElementById('filter-status');
     var moreBtn = document.getElementById('projects-more-btn');
 
@@ -340,6 +335,7 @@
     var expanded = false;
 
     function renderProjects() {
+        var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
         var matching = 0;
 
         projectCards.forEach(function (card) {
@@ -403,28 +399,26 @@
 
     // Sets the initial state and replaces the hardcoded count in the markup.
     renderProjects();
+    // Exposed so site-loader can re-render after rebuilding project cards.
+    window.renderProjects = renderProjects;
 
     /* --------------------------------------------------------- Contact form */
 
     var form = document.getElementById('contact-form');
 
     if (form) {
+        var CONTACT_EMAIL = 'prasadkalvikatti@gmail.com';
+        var statusEl = document.getElementById('form-status');
         var submitBtn = document.getElementById('submit-btn');
         var submitLabel = document.getElementById('submit-label');
-        var statusEl = document.getElementById('form-status');
+        var prefillNote = document.getElementById('form-prefill');
+        var prefillName = document.getElementById('form-prefill-name');
+        var packageField = form.querySelector('input[name="package"]');
 
         function setStatus(message, kind) {
             if (!statusEl) { return; }
             statusEl.textContent = message;
             statusEl.className = 'form-status' + (kind ? ' ' + kind : '');
-        }
-
-        function setBusy(busy) {
-            if (!submitBtn) { return; }
-            submitBtn.disabled = busy;
-            if (submitLabel) {
-                submitLabel.textContent = busy ? 'Sending...' : 'Send Message';
-            }
         }
 
         // Native constraint validation, surfaced to the field itself.
@@ -445,7 +439,65 @@
             });
         });
 
+        /* Service-card CTAs store their package in sessionStorage and land on
+           this form with the message already started. Delegated so it keeps
+           working when site-loader rebuilds the cards from site.json. */
+        document.addEventListener('click', function (e) {
+            var cta = e.target && e.target.closest
+                ? e.target.closest('[data-package-cta]')
+                : null;
+            if (!cta) { return; }
+            var payload = {
+                name: cta.getAttribute('data-package-name') || '',
+                price: cta.getAttribute('data-package-price') || ''
+            };
+            try { sessionStorage.setItem('contactPrefill', JSON.stringify(payload)); } catch (err) { }
+        });
+
+        try {
+            var stored = sessionStorage.getItem('contactPrefill');
+            if (stored) {
+                var picked = JSON.parse(stored);
+                if (picked && picked.name) {
+                    var messageField = form.querySelector('textarea[name="message"]');
+                    var label = picked.name + (picked.price ? ' — ' + picked.price : '');
+                    if (messageField && !messageField.value.trim()) {
+                        messageField.value = 'Hi Prasad,\n\nI would like to enquire about the ' +
+                            label + '.\n\nMy project details:\n\n';
+                    }
+                    if (packageField) { packageField.value = picked.name; }
+                    if (prefillName) { prefillName.textContent = label; }
+                    if (prefillNote) { prefillNote.hidden = false; }
+                    setStatus('Package selected. Add a few details about your project.', 'info');
+                }
+                sessionStorage.removeItem('contactPrefill');
+            }
+        } catch (err) { /* Private mode or malformed value: just skip the prefill. */ }
+
+        function isLocalPreview() {
+            return location.protocol === 'file:' ||
+                /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+        }
+
+        function openEmailApp(name, email, message, projectType, budgetTimeline) {
+            var subject = 'Portfolio enquiry from ' + name;
+            var body = 'Name: ' + name + '\nEmail: ' + email;
+            if (projectType) body += '\nProject type: ' + projectType;
+            if (budgetTimeline) body += '\nBudget / timeline: ' + budgetTimeline;
+            body += '\n\n' + message;
+            window.location.href = 'mailto:' + CONTACT_EMAIL +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(body);
+            setStatus('Local preview: delivery starts after this site is deployed on Netlify. ' +
+                'I opened your email app with the message ready — nothing is sent until you send it there. ' +
+                'You can also email ' + CONTACT_EMAIL + ' directly.', 'info');
+        }
+
+        /* Netlify Forms recognises the static form in contact.html and accepts
+           a URL-encoded POST to this page. Local previews have no Netlify
+           backend, so they fall back to the visitor's email app and say so. */
         form.addEventListener('submit', function (e) {
+            if (typeof window.fetch !== 'function') { return; }
             e.preventDefault();
             setStatus('');
 
@@ -454,7 +506,7 @@
             if (honeypot && honeypot.value) { return; }
 
             var fields = Array.prototype.slice.call(form.querySelectorAll('input, textarea'))
-                .filter(function (f) { return f.name !== 'company'; });
+                .filter(function (f) { return f.name !== 'company' && f.name !== 'form-name'; });
             var valid = fields.map(validateField).every(Boolean);
 
             if (!valid) {
@@ -464,68 +516,56 @@
                 return;
             }
 
-            if (typeof window.emailjs === 'undefined') {
-                setStatus('The form could not load. Please email me directly at ' +
-                    'prasadkalvikatti@gmail.com', 'error');
+            var name = (form.querySelector('input[name="name"]') || {}).value || '';
+            var email = (form.querySelector('input[name="email"]') || {}).value || '';
+            var projectType = (form.querySelector('select[name="project-type"]') || {}).value || '';
+            var budgetTimeline = (form.querySelector('input[name="budget-timeline"]') || {}).value || '';
+            var message = (form.querySelector('textarea[name="message"]') || {}).value || '';
+
+            if (isLocalPreview()) {
+                openEmailApp(name, email, message, projectType, budgetTimeline);
                 return;
             }
 
-            setBusy(true);
-            setStatus('Sending your message...');
+            var payload = new URLSearchParams();
+            payload.append('form-name', 'contact');
+            fields.forEach(function (f) {
+                if (f.name) { payload.append(f.name, f.value); }
+            });
 
-            window.emailjs.init(EMAILJS.publicKey);
+            var originalLabel = submitLabel ? submitLabel.textContent : '';
+            if (submitBtn) { submitBtn.disabled = true; }
+            if (submitLabel) { submitLabel.textContent = 'Sending…'; }
+            setStatus('Sending your enquiry…', 'info');
 
-            window.emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, form)
-                .then(function () {
-                    setStatus('Thanks - your message is on its way. I usually reply within a day.', 'success');
+            fetch(window.location.href, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: payload.toString()
+            })
+                .then(function (response) {
+                    if (!response.ok) { throw new Error('HTTP ' + response.status); }
                     form.reset();
-                    setBusy(false);
+                    if (packageField) { packageField.value = ''; }
+                    if (prefillNote) { prefillNote.hidden = true; }
+                    setStatus('Thanks — your enquiry has been received. I reply within 24 hours.', 'success');
                 })
-                .catch(function (err) {
-                    setStatus('Sorry, that did not go through. Please email me directly at ' +
-                        'prasadkalvikatti@gmail.com', 'error');
-                    if (window.console) { console.error('EmailJS error:', err); }
-                    setBusy(false);
+                .catch(function () {
+                    setStatus('I could not send your enquiry right now. Please email ' +
+                        CONTACT_EMAIL + ' directly, or try again.', 'error');
+                })
+                .then(function () {
+                    if (submitBtn) { submitBtn.disabled = false; }
+                    if (submitLabel) { submitLabel.textContent = originalLabel; }
                 });
         });
     }
 
     /* ------------------------------------------------------------- Map */
 
-    /* The Google embed is ~3s and ~900KB for a static location pin, so it is
-       not requested until the visitor asks for it. The map is deferred, never
-       removed. The public embed key is a client-side credential by design; it
-       is held here rather than in the HTML so it stays out of the initial
-       document, and it must be restricted by HTTP referrer in the Google Cloud
-       console. */
-    var MAPS_KEY = 'AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8';
-    var mapLoadBtn = document.getElementById('map-load-btn');
-    var mapFacade = document.getElementById('map-facade');
-    var mapRegion = document.getElementById('map-region');
-
-    function loadMap() {
-        if (!mapRegion || mapRegion.getAttribute('data-loaded') === 'true') { return; }
-        mapRegion.setAttribute('data-loaded', 'true');
-
-        var frame = document.createElement('iframe');
-        frame.title = 'Map showing Prasad Kalvikatti\'s location in Mumbai, India';
-        frame.src = 'https://www.google.com/maps/embed/v1/place?q=Mumbai,+India&key=' +
-            encodeURIComponent(MAPS_KEY);
-        frame.width = '100%';
-        frame.height = '350';
-        frame.loading = 'lazy';
-        frame.referrerPolicy = 'no-referrer-when-downgrade';
-        frame.setAttribute('allowfullscreen', '');
-        mapRegion.appendChild(frame);
-
-        if (mapFacade) {
-            mapFacade.hidden = true;
-        }
-    }
-
-    if (mapLoadBtn) {
-        mapLoadBtn.addEventListener('click', loadMap);
-    }
+    /* The location map is a plain, keyless Google Maps frame in contact.html.
+       There is no API key in the source and no click-to-load JavaScript, so
+       the same basic map works with JavaScript disabled. */
 
     /* -------------------------------------------------------------- Footer */
 
@@ -537,10 +577,11 @@
     /* ---------------------------------------------------------- Preloader */
 
     // The overlay only exists when the <head> bootstrap proved JS is available,
-    // so a script error above cannot leave a visitor stuck behind it. Removal is
-    // keyed off DOMContentLoaded, NOT window.load: holding the hero until every
-    // image had finished would move the largest-contentful paint to the load
-    // event for no benefit.
+    // so a script error above cannot leave a visitor stuck behind it. When the
+    // AI build is active, the overlay stays in place until ai-build.js has
+    // pre-hidden sections and announced it is ready to start the animation.
+    // If the AI layer is absent, reduced motion is preferred, or anything
+    // fails, the page becomes usable immediately.
     var preloader = document.getElementById('preloader');
     var preloaderHidden = false;
 
@@ -556,14 +597,184 @@
     }
 
     if (preloader) {
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', dismissPreloader);
-        } else {
-            dismissPreloader();
+        var reduceMotion = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function handlePreloader() {
+            if (reduceMotion || !window.__AI_BUILD_LOADED__) {
+                dismissPreloader();
+                return;
+            }
+            if (window.__AI_REVEALED__) {
+                dismissPreloader();
+            } else {
+                document.addEventListener('ai:reveal', dismissPreloader, { once: true });
+            }
+            // Backstop: if the AI layer stalls, never trap the visitor.
+            window.setTimeout(dismissPreloader, 6000);
         }
-        // Backstop. If a late error, a stalled resource or an exception above
-        // ever prevents DOMContentLoaded from doing its job, the page still
-        // becomes usable.
-        window.setTimeout(dismissPreloader, 3000);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', handlePreloader);
+        } else {
+            handlePreloader();
+        }
     }
+})();
+
+/* Interactive background particles (mouse-reactive) */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (coarse && window.innerWidth < 1024) return;
+
+  var c = document.createElement('canvas');
+  c.className = 'bg-particles';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var particles = [];
+  var mouse = { x: -9999, y: -9999, active: false };
+  var raf = 0;
+  var rgbCache = '97,86,226';
+  var rgbCacheAt = 0;
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    c.style.width = w + 'px';
+    c.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function makeParticles() {
+    var count = Math.round(Math.min(90, Math.max(30, (w * h) / 18000)));
+    if (coarse) count = Math.round(count * 0.6);
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: rand(0, w),
+        y: rand(0, h),
+        vx: rand(-0.22, 0.22),
+        vy: rand(-0.22, 0.22),
+        r: rand(1.2, 2.2)
+      });
+    }
+  }
+
+  function primaryRgb() {
+    var now = Date.now();
+    if (now - rgbCacheAt < 500) return rgbCache;
+    rgbCacheAt = now;
+    try {
+      var css = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#6156e2';
+      var tmp = document.createElement('canvas').getContext('2d');
+      tmp.fillStyle = '#6156e2';
+      tmp.fillStyle = css;
+      var m = String(tmp.fillStyle).match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+      if (m) rgbCache = parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16);
+    } catch (e) { /* keep cache */ }
+    return rgbCache;
+  }
+
+  function rgba(a) { return 'rgba(' + primaryRgb() + ',' + a + ')'; }
+
+  function step() {
+    ctx.clearRect(0, 0, w, h);
+    var dot = rgba(0.35);
+    var linkDist = 140;
+    var mouseRadius = 150;
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (mouse.active) {
+        var dx = p.x - mouse.x;
+        var dy = p.y - mouse.y;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (dist < mouseRadius) {
+          var force = (mouseRadius - dist) / mouseRadius;
+          p.x += (dx / dist) * force * 1.4;
+          p.y += (dy / dist) * force * 1.4;
+        }
+      }
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -20) p.x = w + 20;
+      if (p.x > w + 20) p.x = -20;
+      if (p.y < -20) p.y = h + 20;
+      if (p.y > h + 20) p.y = -20;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = dot;
+      ctx.fill();
+    }
+
+    var rgb = primaryRgb();
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var a = particles[i];
+        var b = particles[j];
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < linkDist * linkDist) {
+          var alpha = (1 - d2 / (linkDist * linkDist)) * 0.16;
+          if (mouse.active) {
+            var mx = (a.x + b.x) / 2 - mouse.x;
+            var my = (a.y + b.y) / 2 - mouse.y;
+            if (mx * mx + my * my < 180 * 180) alpha += 0.14;
+          }
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (mouse.active && mouse.x > -100) {
+      var g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170);
+      g.addColorStop(0, 'rgba(' + rgb + ',0.10)');
+      g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(mouse.x - 170, mouse.y - 170, 340, 340);
+    }
+
+    raf = requestAnimationFrame(step);
+  }
+
+  function onMove(e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  }
+  function onLeave() {
+    mouse.active = false;
+  }
+
+  window.addEventListener('mousemove', onMove, { passive: true });
+  window.addEventListener('mouseleave', onLeave, { passive: true });
+  window.addEventListener('resize', function () { resize(); makeParticles(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    } else if (!raf) {
+      raf = requestAnimationFrame(step);
+    }
+  });
+
+  resize();
+  makeParticles();
+  raf = requestAnimationFrame(step);
 })();

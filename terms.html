@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Terms & Refund Policy | Prasad Kalvikatti</title>
+    <meta
+      name="description"
+      content="Terms and conditions for Prasad Kalvikatti website and services."
+    />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/terms.html" />
+
+    <meta
+      name="google-site-verification"
+      content="CJ3RLXkSQOzXYStu5U7HDzy06M3VE1hHKdEwK1Qxea8"
+    />
+    <meta name="msvalidate.01" content="E28D4963300593CEACBE68891367A9F2" />
+    <meta name="p:domain_verify" content="72eb5e7b5ad03564c2e82de16a932afc" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta
+      property="og:title"
+      content="Terms & Refund Policy | Prasad Kalvikatti"
+    />
+    <meta
+      property="og:description"
+      content="Terms and conditions for Prasad Kalvikatti website and services."
+    />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/terms.html" />
+    <meta
+      property="og:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasad Kalvikatti - Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Terms & Refund Policy | Prasad Kalvikatti"
+    />
+    <meta
+      name="twitter:description"
+      content="Terms and conditions for Prasad Kalvikatti website and services."
+    />
+    <meta
+      name="twitter:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0B0F19"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+         "@context": "https://schema.org",
+         "@graph": [
+            {
+               "@type": "WebPage",
+               "@id": "https://prasad-droid.netlify.app/terms.html#webpage",
+               "url": "https://prasad-droid.netlify.app/terms.html",
+               "name": "Terms & Refund Policy | Prasad Kalvikatti",
+               "description": "Terms and conditions for Prasad Kalvikatti website and services.",
+               "about": {
+                  "@id": "https://prasad-droid.netlify.app/#person"
+               },
+               "isPartOf": {
+                  "@id": "https://prasad-droid.netlify.app/#website"
+               }
+            },
+            {
+               "@type": "Person",
+               "@id": "https://prasad-droid.netlify.app/#person",
+               "name": "Prasad Kalvikatti",
+               "alternateName": "prasad-droid",
+               "url": "https://prasad-droid.netlify.app/",
+               "image": "https://prasad-droid.netlify.app/assets/images/og-image.jpg",
+               "jobTitle": "Full-Stack Developer",
+               "email": "mailto:prasadkalvikatti@gmail.com",
+               "telephone": "+91-90224-28111",
+               "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Mumbai",
+                  "addressCountry": "IN"
+               },
+               "knowsAbout": [
+                  "React",
+                  "JavaScript",
+                  "Node.js",
+                  "Python",
+                  "Django",
+                  "PHP",
+                  "SQL",
+                  "Firebase",
+                  "REST APIs",
+                  "WordPress",
+                  "Git"
+               ],
+               "sameAs": [
+                  "https://github.com/prasad-droid",
+                  "https://www.linkedin.com/in/prasad-kalvikatti/",
+                  "https://www.instagram.com/justt.prasad"
+               ]
+            },
+            {
+               "@type": "WebSite",
+               "@id": "https://prasad-droid.netlify.app/#website",
+               "url": "https://prasad-droid.netlify.app/",
+               "name": "Prasad Kalvikatti"
+            }
+         ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TXBY5FEQRC"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-TXBY5FEQRC");
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+
+  <body class="page-terms">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg
+            viewBox="0 0 64 64"
+            focusable="false"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+
+    <header>
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button
+              class="accent-trigger"
+              id="accent-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="Change accent colour"
+            >
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+
+            <div
+              class="accent-menu"
+              id="accent-menu"
+              role="group"
+              aria-label="Accent colour"
+              hidden
+            >
+              <p class="accent-menu-label">Accent</p>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="cyan"
+                aria-pressed="true"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="cyan"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Blue</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="violet"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="violet"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Violet</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="emerald"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="emerald"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Emerald</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="amber"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="amber"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Amber</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          <p class="hero-role">Legal</p>
+          <h1 id="page-title">Terms &amp; Conditions</h1>
+          <p class="page-hero-summary">Terms for using this website and working with Prasad Kalvikatti — Freelance Developer.</p>
+        </div>
+      </section>
+
+      <section id="terms" class="policy" aria-labelledby="terms-title">
+        <h2 class="section-title" id="terms-title">Terms &amp; Conditions</h2>
+        <div class="policy-body">
+          <div class="policy-section">
+            <h2>About This Website</h2>
+            <p>This website is owned and operated by Prasad Kalvikatti — Freelance Developer. By using this website, you agree to these terms.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Services and Proposals</h2>
+            <p>The services, packages, and prices shown on this website are indicative and may change based on project requirements. Final scope, timeline, deliverables, and pricing are confirmed in writing before work begins.</p>
+            <p>Any custom features, integrations, or requests outside the agreed scope may require a revised quote and timeline.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Payments</h2>
+            <p>Payment terms, milestones, and due dates are agreed in the project proposal or invoice. Work may begin after the agreed advance payment is received, where applicable.</p>
+            <p>Fees for domains, hosting, third-party tools, plugins, APIs, or licenses are the client's responsibility unless explicitly included in the agreed proposal.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Client Responsibilities</h2>
+            <p>Clients are responsible for providing accurate information, content, images, logos, access credentials, and timely feedback needed to complete the project.</p>
+            <p>Delays in providing required materials or approvals may affect the project timeline.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Revisions and Approvals</h2>
+            <p>Reasonable revisions are included as agreed in the project scope. Major changes or new features requested after approval may be charged separately.</p>
+            <p>Once the client approves designs, content, or deliverables, further changes may be treated as new requests.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Delivery, Support, and Maintenance</h2>
+            <p>Delivery timelines are estimates and depend on project complexity and timely client responses. Support periods are provided as stated in the selected package or proposal.</p>
+            <p>Ongoing maintenance, updates, backups, and security monitoring are available under maintenance plans or separate agreements.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Intellectual Property</h2>
+            <p>After full payment, the client owns the final deliverables created specifically for the project, unless otherwise agreed in writing. Third-party assets (such as fonts, plugins, stock media, or libraries) remain subject to their own licenses.</p>
+            <p>I may showcase completed work in my portfolio unless the client requests otherwise in writing.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Cancellations and Refunds</h2>
+            <p>If a project is cancelled, the client is responsible for payment for work completed up to the cancellation date. Advance payments may be non-refundable once work has started, depending on the agreed proposal.</p>
+            <p>Domain, hosting, and third-party service charges are generally non-refundable once purchased.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Limitation of Liability</h2>
+            <p>I aim to deliver reliable and professional work, but I cannot guarantee specific business results, rankings, or uninterrupted operation of third-party services.</p>
+            <p>To the maximum extent permitted by applicable law, liability for any claim related to the services is limited to the amount paid for the specific service giving rise to the claim.</p>
+          </div>
+          <div class="policy-section">
+            <h2>Contact</h2>
+            <p>For questions about these terms, contact: prasadkalvikatti@gmail.com.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html" aria-current="page">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li>
+          <a
+            href="https://github.com/prasad-droid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/prasad-kalvikatti/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/justt.prasad"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+          </a>
+        </li>
+      </ul>
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> Prasad Kalvikatti. All rights
+        reserved.
+      </p>
+    </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>

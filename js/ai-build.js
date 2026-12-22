@@ -42,7 +42,15 @@
         return;
     }
 
-    var DATA = window.SITE_DATA || null;
+    function getProfileName() {
+        if (window.SITE_CONTENT && window.SITE_CONTENT.profile && window.SITE_CONTENT.profile.name) {
+            return window.SITE_CONTENT.profile.name;
+        }
+        if (window.SITE_DATA && window.SITE_DATA.profile && window.SITE_DATA.profile.name) {
+            return window.SITE_DATA.profile.name;
+        }
+        return 'portfolio';
+    }
 
     function theme() {
         return (root.getAttribute('data-theme') || 'light');
@@ -55,33 +63,33 @@
     }
 
     /* ----------------------------------------------------------------------
-       Build steps. Each step targets a real section that already exists in
-       index.html. `select` is the element the selection box is drawn around;
-       `build` gets a brief shimmer; `resize` gets a real width pulse.
+       Build steps. Each step targets a real section that already exists in the
+       page. Steps whose target is absent are filtered out so the same engine
+       works across Home, About, Projects and Contact.
        ---------------------------------------------------------------------- */
-    var steps = [
+    var ALL_STEPS = [
         {
             key: 'canvas',
             label: 'Canvas',
             target: null,
             select: null,
             action: 'Initialising design canvas',
-            code: '// building ' + (DATA && DATA.profile ? DATA.profile.name : 'portfolio')
+            code: '// building ' + getProfileName()
         },
         {
             key: 'hero',
             label: 'Hero Container',
-            target: '#home',
-            select: '#home .hero-content',
+            target: '#home, #page-hero',
+            select: '#home .hero-content, #page-hero .page-hero-inner',
             action: 'Creating hero layout',
-            code: '<section id="home" class="hero">',
-            resize: '#home .hero-content'
+            code: '<section class="page-hero">',
+            resize: '#home .hero-content, #page-hero .page-hero-inner'
         },
         {
             key: 'type',
             label: 'Typography',
-            target: '#home',
-            select: '#home .hero-content',
+            target: '#home, #page-hero',
+            select: '#home .hero-content, #page-hero .page-hero-inner',
             action: 'Adjusting typography scale',
             code: '--font-display: "Poppins", sans-serif;'
         },
@@ -104,6 +112,15 @@
             build: '#experience'
         },
         {
+            key: 'featured',
+            label: 'Featured Work',
+            target: '#featured',
+            select: '#featured .projects-grid',
+            action: 'Rendering featured projects',
+            code: '<section id="featured" class="projects">...</section>',
+            build: '#featured'
+        },
+        {
             key: 'projects',
             label: 'Project Grid',
             target: '#projects',
@@ -122,12 +139,39 @@
             build: '#skills'
         },
         {
+            key: 'services',
+            label: 'Service Cards',
+            target: '#services',
+            select: '#services .services-grid',
+            action: 'Defining service packages',
+            code: '<section id="services">...</section>',
+            build: '#services'
+        },
+        {
+            key: 'testimonials',
+            label: 'Testimonials',
+            target: '#testimonials',
+            select: '#testimonials .testimonials-grid',
+            action: 'Adding client feedback',
+            code: '<section id="testimonials">...</section>',
+            build: '#testimonials'
+        },
+        {
+            key: 'policy',
+            label: 'Policy Content',
+            target: '#privacy, #terms',
+            select: '#privacy .policy-body, #terms .policy-body',
+            action: 'Laying out policy sections',
+            code: '<section class="policy">...</section>',
+            build: '#privacy, #terms'
+        },
+        {
             key: 'contact',
             label: 'Contact Panel',
             target: '#contact',
             select: '#contact .contact-container',
-            action: 'Wiring contact form',
-            code: 'form.addEventListener("submit", send);',
+            action: 'Wiring contact section',
+            code: '<section id="contact" class="contact">...</section>',
             build: '#contact'
         },
         {
@@ -139,22 +183,36 @@
             code: '@media (max-width: 768px) { ... }'
         }
     ];
+    var steps = ALL_STEPS.slice();
 
     /* Key-based lookup so adding a step can never silently break the order. */
     var stepIndex = {};
-    steps.forEach(function (step, index) {
-        stepIndex[step.key] = index;
-    });
+    function buildStepIndex() {
+        stepIndex = {};
+        steps.forEach(function (step, index) {
+            stepIndex[step.key] = index;
+        });
+    }
+    buildStepIndex();
     function idx(key) {
         return stepIndex[key];
+    }
+    function selectSteps() {
+        steps = ALL_STEPS.filter(function (step) {
+            return !step.target || !!doc.querySelector(step.target);
+        });
+        buildStepIndex();
     }
 
     var chrome = {};
     var played = {};
     var started = false;
     var finished = false;
+    var initialReady = false;
+    var initialReadyQueue = [];
     var queue = Promise.resolve();
     var observer = null;
+    var noScrollTimer = null;
     /* Incremented by skip/replay. Any promise continuation that captured an
        older value must not enqueue work into the new pass. */
     var passId = 0;
@@ -208,41 +266,12 @@
                 var handle = mk('span', 'ai-handle', chrome.sel);
                 handle.setAttribute('data-h', h);
             });
-
-            chrome.code = mk('aside', 'ai-code', doc.body);
-            chrome.code.setAttribute('aria-hidden', 'true');
-            var head = mk('div', 'ai-code-head', chrome.code);
-            head.innerHTML = '<i></i><span>ai-build.log</span>';
-            var pre = mk('pre', null, chrome.code);
-            chrome.codeOut = mk('code', null, pre);
-            chrome.codePre = pre;
         }
 
-        chrome.act = mk('aside', 'ai-activity', doc.body);
-        chrome.act.setAttribute('aria-hidden', 'true');
-        var title = mk('h2', null, chrome.act);
-        title.innerHTML = '<span class="ai-dot"></span>AI Design Engine';
-        chrome.actList = mk('ul', null, chrome.act);
-
-        steps.forEach(function (step) {
-            var li = mk('li', null, chrome.actList);
-            li.setAttribute('data-state', 'todo');
-            mk('span', 'ai-st', li);
-            var text = mk('span', null, li);
-            text.textContent = step.action;
-            step._li = li;
-        });
-
-        chrome.controls = mk('div', 'ai-controls', doc.body);
-        chrome.skip = mk('button', null, chrome.controls);
-        chrome.skip.type = 'button';
-        chrome.skip.textContent = 'Skip build';
-        chrome.skip.setAttribute('aria-label', 'Skip the design animation');
-        chrome.replay = mk('button', null, chrome.controls);
-        chrome.replay.type = 'button';
-        chrome.replay.textContent = 'Replay build';
-        chrome.replay.setAttribute('aria-label', 'Replay the design animation');
-        chrome.replay.hidden = true;
+        /* The build controls were developer-facing ("Skip build" / "Replay
+           build") and leaked the animation machinery to visitors. The reveal
+           still has finite durations and safety timers, so no control is
+           needed to escape it. */
 
         positionCursor(cx, cy);
 
@@ -455,8 +484,11 @@
         'p', 'dt', 'dd',
         '.section-title', '.btn', '.filter-btn', '.filter-status',
         '.project-card', '.timeline-item', '.skill-group',
-        '.form-group', '.social-links li', '.contact-info li',
-        '.about-facts > div', '.mapbox', '.footer-cta', '.footer-links li',
+        '.form-group', '.form-privacy', '.social-links li', '.contact-info li',
+        '.about-facts > div', '.mapbox', '.map-caption',
+        '.footer-cta', '.footer-links li',
+        '.service-card', '.testimonial-card', '.placeholder-block',
+        '.policy-section', 'blockquote',
         '.logo', '.nav-links li', '.theme-toggle', '.accent-picker'
     ].join(',');
 
@@ -465,6 +497,7 @@
     var animGeneration = 0;
     var runningAnims = [];
     var intentArmed = false;
+    var ignoreIntent = false;
     var typewriters = [];
 
     function isVisibleElement(element) {
@@ -512,20 +545,14 @@
     }
 
     /* ----------------------------------------------------------------------
-       Pre-show state (human-only hiding)
+       Pre-show state
        ----------------------------------------------------------------------
-       Nothing is hidden by the stylesheet on its own. The `ai-pending` class is
-       added by JS in exactly three situations:
-
-         - header + hero, while the opaque preloader still covers the viewport;
-         - a section that is completely below the fold, only after the visitor
-           makes a real scroll gesture;
-         - a replay the visitor explicitly asked for.
-
-       A crawler that loads the page and does not scroll therefore sees the
-       normal, fully visible page. A 7 s per-section safety timer releases any
-       pre-hidden section even if the AI queue stalls, so content can never be
-       left invisible.
+       Nothing is hidden by the stylesheet on its own. The `ai-pending` class
+       is added only at runtime while the opaque preloader covers the page, or
+       for a replay the visitor asked for. The preloader is dismissed only
+       after sections are armed, so the animation can run before content is
+       visible. A no-scroll fallback and per-section safety timers release
+       anything that never reaches its build step.
        ---------------------------------------------------------------------- */
 
     var PENDING_CLASS = 'ai-pending';
@@ -538,7 +565,7 @@
     function knownSections() {
         var list = [];
         var header = doc.querySelector('header');
-        var hero = doc.getElementById('home');
+        var hero = doc.querySelector('#home, #page-hero');
         if (header) { list.push(header); }
         if (hero) { list.push(hero); }
         Object.keys(sectionSteps).forEach(function (id) {
@@ -606,37 +633,47 @@
         section.__aiElements = elements;
 
         clearSectionTimer(section);
-        /* Above-the-fold chrome is visible immediately, so it gets its timer
-           at arm time. Offscreen sections get theirs when they intersect, so
-           a section the visitor has not reached yet is never released early
-           just because it was armed a while ago. */
+        /* Start the safety timer only when the section is actually in view, so
+           offscreen sections stay hidden until the visitor reaches them. */
         if (force) {
-            startSectionSafety(section);
+            var box = section.getBoundingClientRect();
+            if (box.top < window.innerHeight && box.bottom > 0) {
+                startSectionSafety(section);
+            }
         }
 
         return true;
     }
 
-    function armBelowFold() {
-        var vh = window.innerHeight;
+    function armEverySection() {
         knownSections().forEach(function (section) {
-            if (section.tagName === 'HEADER') { return; }
-            var rect = section.getBoundingClientRect();
-            if (rect.top >= vh * 0.98) {
-                armSection(section, false);
-            }
+            armSection(section, true);
         });
     }
 
-    /* Arm the pre-show state on the first real scroll intent, never at load.
-       `wheel` / `touchstart` / `keydown` fire before the scroll is painted, so
-       the section is still fully offscreen when it is hidden. The `scroll`
-       listener is only a fallback for scrollbar drags. */
-    function installIntentGuards() {
+    function clearNoScrollFallback() {
+        if (noScrollTimer) {
+            window.clearTimeout(noScrollTimer);
+            noScrollTimer = null;
+        }
+    }
+
+    function startNoScrollFallback() {
+        clearNoScrollFallback();
+        noScrollTimer = window.setTimeout(function () {
+            noScrollTimer = null;
+            if (finished || intentArmed) { return; }
+            revealAllPending();
+        }, 9000);
+    }
+
+    /* Mark the first real scroll intent so the no-scroll fallback does not
+       reveal content while the visitor is actively moving through the page. */
+    function installScrollIntent() {
         function onIntent() {
-            if (intentArmed) { return; }
+            if (ignoreIntent || intentArmed) { return; }
             intentArmed = true;
-            armBelowFold();
+            clearNoScrollFallback();
         }
 
         ['wheel', 'touchstart', 'touchmove', 'scroll'].forEach(function (type) {
@@ -1155,6 +1192,16 @@
                     resolve();
                     return;
                 }
+                /* Fast scroll: if the user is already well into this section
+                   before its queued step runs, skip cursor travel to avoid
+                   blank/late reveals. Only for post-initial scroll steps. */
+                if (initialReady && intentArmed && targetRect.top < vh * 0.45 && targetRect.bottom > vh * 0.1) {
+                    revealSection(targetEl, null, true);
+                    hideSelection();
+                    setStepState(index, 'done');
+                    resolve();
+                    return;
+                }
             }
 
             /* Light mode (mobile): no cursor, just build shimmer. */
@@ -1279,12 +1326,21 @@
         return queue;
     }
 
+    function flushInitialReadyQueue(pass) {
+        if (!initialReadyQueue.length) { return; }
+        var pending = initialReadyQueue.slice();
+        initialReadyQueue = [];
+        pending.forEach(function (fn) {
+            try { fn(pass); } catch (e) { /* ignore */ }
+        });
+    }
+
     /* ----------------------------------------------------------------------
        Initial sequence: canvas -> hero -> typography
        ---------------------------------------------------------------------- */
     function runInitial() {
         if (started || finished) {
-            return;
+            return Promise.resolve();
         }
         started = true;
         var pass = passId;
@@ -1296,7 +1352,7 @@
             revealSection(header, centerOf(header), false);
         }
 
-        enqueue(idx('canvas'), pass)
+        return enqueue(idx('canvas'), pass)
             .then(function () { return delay(120); })
             .then(function () { return enqueue(idx('hero'), pass); })
             .then(function () { return delay(120); })
@@ -1305,6 +1361,8 @@
                 if (pass !== passId) {
                     return;
                 }
+                initialReady = true;
+                flushInitialReadyQueue(pass);
                 if (chrome.replay) {
                     chrome.replay.hidden = false;
                 }
@@ -1326,10 +1384,26 @@
     var sectionSteps = {
         about: 'about',
         experience: 'experience',
+        featured: 'featured',
         projects: 'projects',
         skills: 'skills',
-        contact: 'contact'
+        services: 'services',
+        testimonials: 'testimonials',
+        contact: 'contact',
+        privacy: 'policy',
+        terms: 'policy'
     };
+
+    function presentSectionIds() {
+        return Object.keys(sectionSteps).filter(function (id) {
+            return !!doc.getElementById(id);
+        });
+    }
+
+    function lastSectionId() {
+        var ids = presentSectionIds();
+        return ids.length ? ids[ids.length - 1] : null;
+    }
 
     function attachObservers() {
         if (observer) {
@@ -1337,19 +1411,24 @@
             observer = null;
         }
         var observerPass = passId;
+        var finalId = lastSectionId();
         if (!('IntersectionObserver' in window)) {
             /* Fallback: run the remaining steps on a timer. */
-            ['about', 'experience', 'projects', 'skills', 'contact', 'export']
-                .forEach(function (key, i) {
-                    window.setTimeout(function () {
-                        enqueue(idx(key), observerPass);
-                    }, 900 + i * 900);
-                });
+            var ids = presentSectionIds();
+            ids.forEach(function (id, i) {
+                var key = sectionSteps[id];
+                if (key == null) { return; }
+                window.setTimeout(function () {
+                    enqueue(idx(key), observerPass);
+                }, 900 + i * 900);
+            });
             window.setTimeout(function () {
-                if (observerPass === passId) {
-                    finish();
-                }
-            }, 900 + 6 * 900 + 700);
+                enqueue(idx('export'), observerPass).then(function () {
+                    if (observerPass === passId) {
+                        finish();
+                    }
+                });
+            }, 900 + ids.length * 900);
             return;
         }
 
@@ -1397,16 +1476,25 @@
                 var index = idx(key);
                 observer.unobserve(entry.target);
 
-                if (id === 'contact') {
-                    enqueue(index, observerPass)
-                        .then(function () { return enqueue(idx('export'), observerPass); })
-                        .then(function () {
-                            if (observerPass === passId) {
-                                finish();
-                            }
-                        });
+                var runStep = function (p) {
+                    if (p !== passId) { return; }
+                    if (id === finalId) {
+                        enqueue(index, p)
+                            .then(function () { return enqueue(idx('export'), p); })
+                            .then(function () {
+                                if (p === passId) {
+                                    finish();
+                                }
+                            });
+                    } else {
+                        enqueue(index, p);
+                    }
+                };
+
+                if (initialReady) {
+                    runStep(observerPass);
                 } else {
-                    enqueue(index, observerPass);
+                    initialReadyQueue.push(runStep);
                 }
             });
         }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
@@ -1433,11 +1521,12 @@
         }
         finished = true;
 
-        /* If the visitor jumped straight to Contact, some sections may never
-           have had their step. Release them now rather than leaving them
-           pre-hidden until the safety timer. */
+        /* If the visitor jumped ahead, some sections may never have had their
+           step. Release them now rather than leaving them pre-hidden until the
+           safety timer. */
         revealAllPending();
         intentArmed = true;
+        clearNoScrollFallback();
 
         if (chrome.replay) {
             chrome.replay.hidden = false;
@@ -1462,12 +1551,15 @@
            the content the visitor just asked to see. */
         finished = true;
         passId += 1;
+        initialReady = true;
+        initialReadyQueue = [];
         steps.forEach(function (step, index) {
             played[step.key] = true;
             setStepState(index, 'done');
         });
         revealAllPending();
         intentArmed = true;
+        clearNoScrollFallback();
         hideSelection();
         settleAnimations();
 
@@ -1487,12 +1579,16 @@
         played = {};
         started = false;
         finished = false;
-        intentArmed = true;
+        initialReady = false;
+        initialReadyQueue = [];
+        intentArmed = false;
+        ignoreIntent = true;
         passId += 1;
 
         /* Allow every section to reveal again on the next pass. */
         settleAnimations();
         animGeneration += 1;
+        clearNoScrollFallback();
 
         steps.forEach(function (step, index) {
             setStepState(index, 'todo');
@@ -1520,42 +1616,40 @@
         void root.offsetHeight;
         window.setTimeout(function () {
             root.style.scrollBehavior = previousBehavior || '';
-        }, 60);
-
-        /* Re-hide the opening chrome and the sections that are now below the
-           fold, so the replay is a real build from the top. */
-        var header = doc.querySelector('header');
-        var hero = doc.getElementById('home');
-        if (header) { armSection(header, true); }
-        if (hero) { armSection(hero, true); }
+            ignoreIntent = false;
+        }, 80);
 
         var replayPass = passId;
         window.setTimeout(function () {
             if (replayPass !== passId || finished) {
                 return;
             }
-            armBelowFold();
-            runInitial();
+            armEverySection();
+            startNoScrollFallback();
             attachObservers();
+            runInitial();
         }, 520);
     }
 
     /* ----------------------------------------------------------------------
        Init
        ---------------------------------------------------------------------- */
+    function announceReady() {
+        window.__AI_REVEALED__ = true;
+        try {
+            doc.dispatchEvent(new CustomEvent('ai:reveal'));
+        } catch (e) {
+            /* ignore */
+        }
+    }
+
     function init() {
+        selectSteps();
         buildChrome();
+        armEverySection();
 
-        if (chrome.skip) {
-            chrome.skip.addEventListener('click', skip);
-        }
-        if (chrome.replay) {
-            chrome.replay.addEventListener('click', replay);
-        }
-
-        /* Never pre-hide below-fold content until the visitor actually starts
-           scrolling. A crawler that does not scroll sees the normal page. */
-        installIntentGuards();
+        installScrollIntent();
+        startNoScrollFallback();
 
         /* Keep the overlay honest if the visitor scrolls mid-step. */
         window.addEventListener('scroll', function () {
@@ -1564,28 +1658,26 @@
             }
         }, { passive: true });
 
-        /* Let the preloader get most of the way through its fade, then start
-           the opening build. The header/hero are already pre-hidden behind the
-           opaque overlay, so there is no flash. */
+        /* The preloader fades as the first build step starts, so the animation
+           is visible before content appears. */
+        announceReady();
+
         var initPass = passId;
         window.setTimeout(function () {
             if (initPass !== passId || finished) {
                 return;
             }
-            runInitial();
+            /* Attach observers early so scroll/intersection tracking starts,
+               but section build steps are gated until the hero sequence ends. */
             attachObservers();
-        }, 300);
+            runInitial();
+        }, 220);
     }
 
-    /* Pre-hide only the above-the-fold chrome, and only while the full-screen
-       preloader is still opaque. This runs as the deferred script executes,
-       before DOMContentLoaded, so the visitor cannot see the hidden state.
-       Below-fold sections are handled exclusively by installIntentGuards(). */
-    (function prehideAboveFold() {
-        var header = doc.querySelector('header');
-        var hero = doc.getElementById('home');
-        if (header) { armSection(header, true); }
-        if (hero) { armSection(hero, true); }
+    /* Pre-hide every section at load while the preloader is opaque. Static
+       HTML remains in the DOM for crawlers and no-JS users. */
+    (function prehideAll() {
+        armEverySection();
     })();
 
     if (doc.readyState === 'loading') {

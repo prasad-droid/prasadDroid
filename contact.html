@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        d.dataset.theme = stored || (prefersDark ? "dark" : "light");
+        var accents = ["cyan", "violet", "emerald", "amber"];
+        var accent = null;
+        try {
+          accent = localStorage.getItem("accent");
+        } catch (e) {}
+        d.dataset.accent = accents.indexOf(accent) > -1 ? accent : "cyan";
+      })();
+    </script>
+
+    <title>Contact | Prasad Kalvikatti</title>
+    <meta
+      name="description"
+      content="Contact Prasad Kalvikatti for full-stack roles, freelance work or a project. Email, phone, LinkedIn, GitHub and a contact form."
+    />
+    <meta name="author" content="Prasad Kalvikatti" />
+    <link rel="canonical" href="https://prasad-droid.netlify.app/contact.html" />
+
+    <meta
+      name="google-site-verification"
+      content="CJ3RLXkSQOzXYStu5U7HDzy06M3VE1hHKdEwK1Qxea8"
+    />
+    <meta name="msvalidate.01" content="E28D4963300593CEACBE68891367A9F2" />
+    <meta name="p:domain_verify" content="72eb5e7b5ad03564c2e82de16a932afc" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasad Kalvikatti" />
+    <meta
+      property="og:title"
+      content="Contact | Prasad Kalvikatti"
+    />
+    <meta
+      property="og:description"
+      content="Contact Prasad Kalvikatti for full-stack roles, freelance work or a project. Email, phone, LinkedIn, GitHub and a contact form."
+    />
+    <meta property="og:url" content="https://prasad-droid.netlify.app/contact.html" />
+    <meta
+      property="og:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prasad Kalvikatti - Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Contact | Prasad Kalvikatti"
+    />
+    <meta
+      name="twitter:description"
+      content="Contact Prasad Kalvikatti for full-stack roles, freelance work or a project. Email, phone, LinkedIn, GitHub and a contact form."
+    />
+    <meta
+      name="twitter:image"
+      content="https://prasad-droid.netlify.app/assets/images/og-image.jpg"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0B0F19"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="icon" href="assets/images/my-avatar.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+         "@context": "https://schema.org",
+         "@graph": [
+            {
+               "@type": "WebPage",
+               "@id": "https://prasad-droid.netlify.app/contact.html#webpage",
+               "url": "https://prasad-droid.netlify.app/contact.html",
+               "name": "Contact | Prasad Kalvikatti",
+               "description": "Contact Prasad Kalvikatti for full-stack roles, freelance work or a project. Email, phone, LinkedIn, GitHub and a contact form.",
+               "about": {
+                  "@id": "https://prasad-droid.netlify.app/#person"
+               },
+               "isPartOf": {
+                  "@id": "https://prasad-droid.netlify.app/#website"
+               }
+            },
+            {
+               "@type": "Person",
+               "@id": "https://prasad-droid.netlify.app/#person",
+               "name": "Prasad Kalvikatti",
+               "alternateName": "prasad-droid",
+               "url": "https://prasad-droid.netlify.app/",
+               "image": "https://prasad-droid.netlify.app/assets/images/og-image.jpg",
+               "jobTitle": "Full-Stack Developer",
+               "email": "mailto:prasadkalvikatti@gmail.com",
+               "telephone": "+91-90224-28111",
+               "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Mumbai",
+                  "addressCountry": "IN"
+               },
+               "knowsAbout": [
+                  "React",
+                  "JavaScript",
+                  "Node.js",
+                  "Python",
+                  "Django",
+                  "PHP",
+                  "SQL",
+                  "Firebase",
+                  "REST APIs",
+                  "WordPress",
+                  "Git"
+               ],
+               "sameAs": [
+                  "https://github.com/prasad-droid",
+                  "https://www.linkedin.com/in/prasad-kalvikatti/",
+                  "https://www.instagram.com/justt.prasad"
+               ]
+            },
+            {
+               "@type": "WebSite",
+               "@id": "https://prasad-droid.netlify.app/#website",
+               "url": "https://prasad-droid.netlify.app/",
+               "name": "Prasad Kalvikatti"
+            }
+         ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TXBY5FEQRC"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-TXBY5FEQRC");
+    </script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Inter-var.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/Poppins-600.woff2"
+    />
+
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      />
+    </noscript>
+    <script src="js/load-css.js?v=2.0.0"></script>
+
+    <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+  </head>
+
+  <body class="page-contact">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark">
+          <svg
+            viewBox="0 0 64 64"
+            focusable="false"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <path d="M14 49V15" />
+            <path d="M14 15h8a7.5 7.5 0 0 1 0 15h-8" />
+            <path d="M38 15v34" />
+            <path d="M50 15 38 32l12 17" />
+          </svg>
+        </span>
+        <div class="preloader-bar">
+          <span class="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="blob-bg" aria-hidden="true"></div>
+
+    <header>
+      <nav class="navbar" aria-label="Primary">
+        <a class="logo" href="index.html">Prasad Kalvikatti</a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+
+        <div>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
+
+          <div class="accent-picker" id="accent-picker">
+            <button
+              class="accent-trigger"
+              id="accent-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="Change accent colour"
+            >
+              <span class="accent-trigger-dot" aria-hidden="true"></span>
+              <i class="fas fa-palette" aria-hidden="true"></i>
+            </button>
+
+            <div
+              class="accent-menu"
+              id="accent-menu"
+              role="group"
+              aria-label="Accent colour"
+              hidden
+            >
+              <p class="accent-menu-label">Accent</p>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="cyan"
+                aria-pressed="true"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="cyan"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Blue</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="violet"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="violet"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Violet</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="emerald"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="emerald"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Emerald</span>
+              </button>
+              <button
+                class="accent-swatch"
+                type="button"
+                data-accent="amber"
+                aria-pressed="false"
+              >
+                <span
+                  class="accent-swatch-dot"
+                  data-accent="amber"
+                  aria-hidden="true"
+                ></span>
+                <span class="accent-swatch-name">Amber</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hamburger"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="page-hero" class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+          
+          
+          
+          
+          
+          
+
+          <p class="availability" data-availability><span class="dot" aria-hidden="true"></span><span class="availability-text">Available — reply in 24h</span></p><p class="hero-role">Contact</p>
+          <h1 id="page-title">Let's Work Together</h1>
+          <p class="page-hero-summary">
+            Happy to talk about full-stack roles, freelance work, or a project you have in mind.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      
+  
+  <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+    <h2 class="section-title" id="testimonials-title">Client <span>Feedback</span></h2>
+    <p class="section-intro" data-testimonials-intro>Feedback from clients I have worked with. Open the linked site to see the work.</p>
+    <div class="testimonials-grid">
+      <article class="testimonial-card glass-panel">
+        <p class="testimonial-project">Hotel websites</p>
+        <blockquote>We had a great experience working with him on the development of our hotel website. He understood our requirements perfectly and transformed our vision into a professional, attractive, and user-friendly website. His dedication, creativity, attention to detail, and commitment to delivering quality work are truly appreciable. He was supportive throughout the process and ensured that everything was completed smoothly. Really happy with his work and efforts. Highly recommended for anyone looking for professional website design and development services.</blockquote>
+        <p class="testimonial-meta">
+          <span class="testimonial-person">Shubham Sharma</span>
+          <span class="testimonial-context">Dev Shelter / The Bohoo99 · Hotel websites</span>
+          <a href="https://thebohoo99.com/" target="_blank" rel="noopener noreferrer">thebohoo99.com</a>
+        </p>
+      </article>
+      <article class="testimonial-card glass-panel">
+        <p class="testimonial-project">Law firm website</p>
+        <blockquote>Excellent work and outstanding service! They understood our requirements and designed the website exactly according to our preferences. They are equally excellent at managing and maintaining the website. Very professional, responsive, creative, and committed to their work. Truly appreciate their efforts and would definitely recommend them!.</blockquote>
+        <p class="testimonial-meta">
+          <span class="testimonial-person">Adv. I. M. Pathan</span>
+          <span class="testimonial-context">Iustitia Law Firm · Law firm website</span>
+          <a href="https://iustitialawfirm.com/" target="_blank" rel="noopener noreferrer">iustitialawfirm.com</a>
+        </p>
+      </article>
+      <article class="testimonial-card glass-panel">
+        <p class="testimonial-project">Website</p>
+        <blockquote>Thanks to Prasad for bringing our website to life! They made the entire design and development process stress-free, turned our ideas into a clean, professional site, and were super responsive to every tweak along the way.</blockquote>
+        <p class="testimonial-meta">
+          <span class="testimonial-person">Padmavati Mitra Mandal</span>
+          <span class="testimonial-context">Padmavati Mitra Mandal · Website</span>
+          <a href="http://padmavatimitramandal.com/" target="_blank" rel="noopener noreferrer">padmavatimitramandal.com</a>
+        </p>
+      </article>
+      <article class="testimonial-card glass-panel">
+        <blockquote>I've had a great experience working with Prasad on website development projects for my clients. He understands the requirements well, is technically sound, and is always supportive throughout the development process. What I particularly appreciate is his willingness to understand specific client requirements, attention to detail, and commitment to delivering quality work. The overall coordination and communication have been smooth, making it easy for me to manage projects and deliver a good experience to my clients. I look forward to continuing our association and working together on many more projects. Highly recommended for anyone looking for a reliable and professional website developer!</blockquote>
+        <p class="testimonial-meta">
+          <span class="testimonial-person">DigiConnex</span>
+        </p>
+      </article>
+    </div>
+  </section><section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title">
+          Get In <span>Touch</span>
+        </h2>
+        <div class="contact-container glass-panel reveal">
+          <form
+            id="contact-form"
+            class="contact-form"
+            name="contact"
+            method="POST"
+            action="thanks.html"
+            data-netlify="true"
+            netlify-honeypot="company"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" id="package" name="package" value="" />
+            <p class="form-prefill" id="form-prefill" hidden>
+              Enquiry about: <strong id="form-prefill-name"></strong>
+            </p>
+            <noscript>
+              <p class="form-hint">
+                JavaScript is off. You can still send this form - you will land
+                on a confirmation page. Or email me directly at
+                <a href="mailto:prasadkalvikatti@gmail.com"
+                  >prasadkalvikatti@gmail.com</a
+                >.
+              </p>
+            </noscript>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="Full name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                placeholder="Email address"
+              />
+            </div>
+            <div class="form-group">
+              <label for="project-type">Project type <span class="muted">(optional)</span></label>
+              <select id="project-type" name="project-type">
+                <option value="">Select an option</option>
+                <option value="Business website">Business website</option>
+                <option value="Web app">Web app</option>
+                <option value="Landing page">Landing page</option>
+                <option value="Redesign / improvements">Redesign / improvements</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget-timeline">Budget / timeline <span class="muted">(optional)</span></label>
+              <input type="text" id="budget-timeline" name="budget-timeline" placeholder="e.g. flexible budget, need it next month" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tell me about your project, goals, and any links."
+              ></textarea>
+            </div>
+
+            <!-- Honeypot: hidden from users, catches naive bots. -->
+            <div class="form-hp" aria-hidden="true">
+              <label for="company">Company</label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn btn-primary submit-btn"
+            >
+              <span id="submit-label">Send enquiry</span>
+            </button>
+            <p
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <p class="form-privacy">
+              <span data-contact="form-privacy">The form submits to Netlify Forms, which delivers your enquiry to me. This static site does not keep its own copy.</span>
+              <a href="privacy.html">Privacy Policy</a>.
+            </p>
+          </form>
+
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p class="identity-line" data-site="identity">Prasad Kalvikatti — Freelance Developer</p>
+            <p data-contact="intro">Happy to talk about full-stack roles, freelance work, or a project you have in mind.</p>
+            <ul>
+              <li>
+                <span class="contact-icon" aria-hidden="true"
+                  ><i class="fas fa-envelope"></i
+                ></span>
+                <a href="mailto:prasadkalvikatti@gmail.com"
+                  >prasadkalvikatti@gmail.com</a
+                >
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"
+                  ><i class="fas fa-phone-alt"></i
+                ></span>
+                <a href="tel:+919022428111">+91 90224 28111</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"
+                  ><i class="fas fa-map-marker-alt"></i
+                ></span>
+                <span data-contact="location">Mumbai, India</span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></span>
+                <a
+                  href="https://www.linkedin.com/in/prasad-kalvikatti/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn profile</a
+                >
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"
+                  ><i class="fab fa-github"></i
+                ></span>
+                <a
+                  href="https://github.com/prasad-droid"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/prasad-droid</a
+                >
+              </li>
+            </ul>
+            <p class="contact-response" data-site="response-time">Reply within 24 hours</p>
+          </div>
+        </div>
+
+        <div class="mapbox" id="mapbox">
+          <iframe
+            title="Map showing Mumbai, India"
+            src="https://www.google.com/maps?q=Mumbai%2C+India&amp;z=11&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="map-caption">
+          Map showing Mumbai, India — the general city area, not a precise address.
+        </p>
+      </section>
+
+      
+
+      
+
+      
+
+      
+
+      
+    </main>
+
+    <footer>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-cta">Find me online:</p>
+      <ul class="social-links footer-links">
+        <li>
+          <a
+            href="https://github.com/prasad-droid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/prasad-kalvikatti/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/justt.prasad"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+          </a>
+        </li>
+      </ul>
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> Prasad Kalvikatti. All rights
+        reserved.
+      </p>
+    </footer>
+    <script src="js/site-loader.js?v=2.0.0" defer></script>
+    <script src="js/main.js?v=2.0.0" defer></script>
+    <script src="js/ai-build.js?v=2.0.0" defer></script>
+  </body>
+</html>
